@@ -1,8 +1,9 @@
 /**
- * Site imagery, stored in the repo as compressed WebP masters
- * (public/images/site, made from the Higgsfield originals). next/image
- * serves each one as AVIF/WebP in the size the screen needs, from our own
- * domain, so nothing waits on an external image CDN.
+ * Site imagery. Each entry names a photo; the actual files are ready-made
+ * WebP sizes in public/images/site (e.g. living-after-828.webp), made from
+ * the masters in assets/images by scripts/build-images.cjs and picked per
+ * screen width by src/lib/image-loader.ts. They are plain static files on
+ * the site's own CDN: nothing is converted or fetched from elsewhere.
  *
  * The scroll-scrubbed hero videos stay on Higgsfield's CDN: they are large,
  * streamed with range requests, and only start loading after the page.

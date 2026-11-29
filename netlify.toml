@@ -8,3 +8,10 @@
 # (@netlify/plugin-nextjs) to handle SSR, image optimization, and routing
 # the same way Vercel does. No publish directory is set here on purpose —
 # the Next.js Runtime manages that itself.
+
+# Pre-sized photos (public/images/site). Cached for 30 days in browsers and
+# on the CDN; give a replaced image a new name (see scripts/build-images.cjs).
+[[headers]]
+  for = "/images/site/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
