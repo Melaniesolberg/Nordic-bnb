@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { fraunces, inter } from "@/lib/fonts";
+import { fraunces, frauncesItalic, inter } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/utils";
 import { getContent } from "@/content";
 import { media } from "@/content/media";
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nb" className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="nb" className={`${fraunces.variable} ${frauncesItalic.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-ivory text-charcoal">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
