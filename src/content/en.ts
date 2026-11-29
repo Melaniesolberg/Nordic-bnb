@@ -51,8 +51,9 @@ export const en: SiteContent = {
     headlineLines: ["Better property photos", "for sales and rentals"],
     subline:
       "Send us the photos you have. We get them ready for FINN, Airbnb, Booking.com or the hotel's own website – within 24 hours, from NOK 1,890. Not sure? Try one photo for free first.",
-    ctaPrimary: "Order Photo Boost",
-    ctaSecondary: "Get a free sample photo",
+    // The free sample is the main call to action: no risk for a first-time customer.
+    ctaPrimary: "Get a free sample photo",
+    ctaSecondary: "Order Photo Boost",
     beats: [
       {
         eyebrow: "Photo Boost",

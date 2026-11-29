@@ -10,6 +10,11 @@ interface RevealProps {
   y?: number;
   as?: "div" | "span";
   once?: boolean;
+  /**
+   * For content at the top of the page: the same rise-in, done in CSS so it
+   * starts with the first paint instead of waiting for JavaScript.
+   */
+  immediate?: boolean;
 }
 
 export default function Reveal({
@@ -18,8 +23,17 @@ export default function Reveal({
   delay = 0,
   y = 28,
   once = true,
+  immediate = false,
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
+
+  if (immediate) {
+    return (
+      <div className={cn("rise-in", className)} style={{ "--rise-delay": `${delay}s`, "--rise-y": `${y}px` } as React.CSSProperties}>
+        {children}
+      </div>
+    );
+  }
 
   const variants: Variants = {
     hidden: { opacity: 0, y: prefersReduced ? 0 : y },

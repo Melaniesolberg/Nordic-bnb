@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     siteName: "Eiendomly",
     locale: "nb_NO",
     type: "website",
-    images: [{ url: media.heroPoster, width: 1920, height: 1080, alt: "Eiendomly" }],
+    images: [{ url: media.shareImage, width: 1200, height: 630, alt: "Eiendomly" }],
   },
   twitter: {
     card: "summary_large_image",
     title: no.meta.title,
     description: no.meta.description,
-    images: [media.heroPoster],
+    images: [media.shareImage],
   },
   robots: { index: true, follow: true },
 };

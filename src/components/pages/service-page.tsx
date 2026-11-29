@@ -122,14 +122,28 @@ export default function ServicePage({ locale, service }: { locale: Locale; servi
   return (
     <PageShell locale={locale} pageKey={service} overHero>
       <section className="relative flex min-h-[78vh] items-end overflow-hidden bg-charcoal grain">
-        <Image src={HERO_IMAGES[service]} alt="" fill priority sizes="100vw" className="object-cover" />
+        <Image src={HERO_IMAGES[service]} alt="" fill preload sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/20" />
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-16 pt-40 sm:px-8 sm:pb-20 lg:px-12">
-          <Reveal>
+          <Reveal immediate>
             <p className="eyebrow mb-5 text-coral-soft">{page.eyebrow}</p>
             <h1 className="font-serif-display text-display-md max-w-4xl text-ivory">{page.heading}</h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/80 sm:text-lg">{page.intro}</p>
           </Reveal>
+          {page.sample && (
+            // Free sample first: the main button at the top of the page.
+            <Reveal immediate delay={0.15} className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10">
+              <OrderButton href={`${pageHref(locale, "order")}?service=freeSample`} label={page.sample.label} />
+              <Magnetic>
+                <Link
+                  href={orderHref}
+                  className="inline-flex items-center rounded-full border border-ivory/40 bg-charcoal/20 px-7 py-4 text-sm font-medium tracking-wide text-ivory backdrop-blur-sm transition-colors hover:border-ivory/70"
+                >
+                  {page.cta}
+                </Link>
+              </Magnetic>
+            </Reveal>
+          )}
         </div>
       </section>
 

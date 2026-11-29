@@ -104,7 +104,7 @@ export default function FinalCta({
       }`}
     >
       <div className="absolute inset-0 opacity-35">
-        <Image src={imageSrc} alt="" fill sizes="100vw" className="object-cover" />
+        <Image src={imageSrc} alt="" fill sizes="100vw" className="object-cover" preload={headingAs === "h1"} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/90 to-charcoal" />
       <div
@@ -114,7 +114,7 @@ export default function FinalCta({
       <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <Reveal>
+            <Reveal immediate={headingAs === "h1"}>
               <Eyebrow tone="light">{finalCta.eyebrow}</Eyebrow>
               <Heading className="font-serif-display text-display-md mt-6 text-ivory">{finalCta.heading}</Heading>
               <p className="mt-7 max-w-md text-base leading-relaxed text-ivory/60 sm:text-lg">{finalCta.subline}</p>
@@ -128,7 +128,7 @@ export default function FinalCta({
           </div>
 
           <div className="lg:col-span-7">
-            <Reveal delay={0.15}>
+            <Reveal delay={0.15} immediate={headingAs === "h1"}>
               <div id="contact-form" className="scroll-mt-28 rounded-md border border-ivory/10 bg-charcoal-soft p-6 sm:p-10">
                 <form
                   name={FORM_NAME}

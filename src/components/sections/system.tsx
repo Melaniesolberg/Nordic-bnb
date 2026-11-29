@@ -66,7 +66,6 @@ function ProcessVisual({
             fill
             sizes="(min-width: 1024px) 48vw, 92vw"
             className="object-cover"
-            priority={i === 0}
           />
         </motion.div>
       ))}

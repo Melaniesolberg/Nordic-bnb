@@ -36,7 +36,7 @@ function MessagePage({
     <PageShell locale={locale} pageKey={pageKey}>
       <section className="bg-ivory pb-32 pt-44 text-center sm:pb-40 sm:pt-52">
         <div className="mx-auto max-w-2xl px-5 sm:px-8">
-          <Reveal>
+          <Reveal immediate>
             <Eyebrow className="justify-center">{copy.eyebrow}</Eyebrow>
             <h1 className="font-serif-display text-display-md mt-6 text-charcoal">{copy.heading}</h1>
             <p className="mt-6 text-base leading-relaxed text-charcoal/65 sm:text-lg">{copy.intro}</p>
@@ -68,7 +68,7 @@ export function LegalPage({ locale, page }: { locale: Locale; page: "privacy" | 
     <PageShell locale={locale} pageKey={page}>
       <section className="relative bg-ivory pb-24 pt-40 sm:pb-32 sm:pt-48">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 lg:px-12">
-          <Reveal>
+          <Reveal immediate>
             <Eyebrow>{legal.eyebrow}</Eyebrow>
             <h1 className="font-serif-display text-display-md mt-6 text-charcoal">{legal.heading}</h1>
             <p className="mt-4 text-sm text-charcoal/65">{legal.updated}</p>

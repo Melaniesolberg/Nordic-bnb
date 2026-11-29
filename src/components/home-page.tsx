@@ -27,8 +27,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd(locale)) }} />
       <Hero
         hero={content.hero}
-        formHref={photoBoostOrderHref}
-        secondaryHref={`${pageHref(locale, "order")}?service=freeSample`}
+        formHref={`${pageHref(locale, "order")}?service=freeSample`}
+        secondaryHref={photoBoostOrderHref}
         imageSrc={media.heroPoster}
         videoSrc={media.heroVideo}
         mobileVideoSrc={media.heroVideoMobile}

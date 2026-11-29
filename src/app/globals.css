@@ -179,3 +179,27 @@ body {
   background: var(--color-sand);
   border-radius: 8px;
 }
+
+/*
+ * Rise-in for content at the top of a page. Same motion as <Reveal>
+ * (0.9 s, editorial ease, 28 px), but in CSS so it runs with the first
+ * paint rather than after JavaScript has loaded.
+ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-y, 28px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in var(--rise-duration, 0.9s) cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    --rise-y: 0px;
+  }
+}

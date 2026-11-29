@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useScroll, useReducedMotion, type Variants } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useReducedMotion } from "framer-motion";
 import Magnetic from "@/components/ui/magnetic-button";
 import { useMediaQuery } from "@/lib/use-media-query";
 import type { HeroContent } from "@/content/types";
@@ -21,15 +21,10 @@ function easeInOut(t: number) {
   return c * c * (3 - 2 * c);
 }
 
-const container: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.11, delayChildren: 0.45 } },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE_EDITORIAL } },
-};
+/** Staggered rise-in: 0.45 s start, 0.11 s between lines, 1 s, 30 px. */
+function rise(index: number): React.CSSProperties {
+  return { "--rise-delay": `${0.45 + 0.11 * index}s`, "--rise-duration": "1s", "--rise-y": "30px" } as React.CSSProperties;
+}
 
 const textShadow = { textShadow: "0 2px 28px rgba(20,17,13,0.45)" };
 
@@ -54,18 +49,33 @@ export default function Hero({
   const isMobile = useMediaQuery("(max-width: 767px)");
   const src = isMobile && mobileVideoSrc ? mobileVideoSrc : videoSrc;
   const [stage, setStage] = useState(0);
+  // The video (8–19 MB) is only attached once the page itself has loaded, so
+  // it never competes with the poster image, fonts or scripts. Until then the
+  // poster (the video's first frame) is shown, so nothing changes visually.
+  const [loadVideo, setLoadVideo] = useState(false);
 
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
+
+  useEffect(() => {
+    if (prefersReduced || !src) return;
+    const start = () => setLoadVideo(true);
+    if (document.readyState === "complete") {
+      const t = window.setTimeout(start, 0);
+      return () => window.clearTimeout(t);
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, [prefersReduced, src]);
 
   // iOS Safari ignores preload until a play() call; a muted play-then-pause
   // starts loading without visibly playing.
   useEffect(() => {
-    if (prefersReduced) return;
+    if (prefersReduced || !loadVideo) return;
     const video = videoRef.current;
     if (!video) return;
     video.load();
     video.play()?.then(() => video.pause()).catch(() => {});
-  }, [prefersReduced, src]);
+  }, [prefersReduced, src, loadVideo]);
 
   // Each frame: ease the playhead toward the scroll position instead of
   // jumping, and only issue a new seek once the previous one has finished,
@@ -103,18 +113,18 @@ export default function Hero({
           className={`${prefersReduced ? "relative" : "sticky top-0"} flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden grain`}
         >
           <div className="absolute inset-0">
-            {src && !prefersReduced ? (
+            {/* First frame of the video: the page's main image, loaded first. */}
+            {imageSrc && <Image src={imageSrc} alt="" fill preload sizes="100vw" className="object-cover" />}
+            {src && !prefersReduced && loadVideo && (
               <video
                 ref={videoRef}
                 src={src}
-                poster={imageSrc}
                 muted
                 playsInline
                 preload="auto"
+                aria-hidden
                 className="absolute inset-0 h-full w-full object-cover"
               />
-            ) : (
-              imageSrc && <Image src={imageSrc} alt="" fill priority sizes="100vw" className="object-cover" />
             )}
             <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-charcoal/55 to-transparent" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-charcoal/90 via-charcoal/50 to-transparent" />
@@ -142,41 +152,39 @@ export default function Hero({
                       </p>
                     </motion.div>
                   ) : (
-                    <motion.div key="intro" variants={container} initial="hidden" animate="visible" exit={{ opacity: 0, y: -20, transition: { duration: 0.4 } }}>
-                      <motion.p variants={item} className="eyebrow mb-4 flex items-center gap-3 text-coral-soft sm:mb-6">
+                    <motion.div key="intro" initial={false} exit={{ opacity: 0, y: -20, transition: { duration: 0.4 } }}>
+                      {/* Entrance in CSS (same timing as before) so the headline shows with the first paint. */}
+                      <p className="rise-in eyebrow mb-4 flex items-center gap-3 text-coral-soft sm:mb-6" style={rise(0)}>
                         <span className="h-px w-8 bg-current opacity-70" aria-hidden />
                         {hero.eyebrow}
-                      </motion.p>
+                      </p>
                       <h1 className="font-serif-display text-display font-normal text-ivory hero-headline">
                         {hero.headlineLines.map((line, i) => (
                           <span key={i} className="block overflow-hidden">
-                            <motion.span
-                              variants={item}
-                              className="block"
-                              style={i === 1 ? { color: "var(--color-coral-soft)" } : undefined}
+                            <span
+                              className="rise-in block"
+                              style={{ ...rise(i + 1), ...(i === 1 ? { color: "var(--color-coral-soft)" } : null) }}
                             >
                               {line}
-                            </motion.span>
+                            </span>
                             {i < hero.headlineLines.length - 1 && " "}
                           </span>
                         ))}
                       </h1>
-                      <motion.p
-                        variants={item}
-                        className="mt-4 max-w-2xl text-[0.9rem] leading-relaxed text-ivory/90 sm:mt-7 sm:text-lg"
+                      <p
+                        className="rise-in mt-4 max-w-2xl text-[0.9rem] leading-relaxed text-ivory/90 sm:mt-7 sm:text-lg"
+                        style={rise(hero.headlineLines.length + 1)}
                       >
                         {hero.subline}
-                      </motion.p>
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.9, ease: EASE_EDITORIAL }}
-                className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10"
+              <div
+                className="rise-in mt-8 flex flex-wrap items-center gap-4 sm:mt-10"
+                style={{ "--rise-delay": "0.9s", "--rise-y": "20px" } as React.CSSProperties}
               >
                 <Magnetic>
                   <Link
@@ -194,7 +202,7 @@ export default function Hero({
                     {hero.ctaSecondary}
                   </Link>
                 </Magnetic>
-              </motion.div>
+              </div>
 
               {!prefersReduced && (
                 <div className="mt-10 flex gap-2 sm:mt-14" aria-hidden>

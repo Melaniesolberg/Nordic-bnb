@@ -51,8 +51,9 @@ export const no: SiteContent = {
     headlineLines: ["Bedre boligbilder", "for salg og utleie"],
     subline:
       "Send oss bildene du har. Vi gjør dem klare for FINN, Airbnb, Booking.com eller hotellets egen nettside – innen 24 timer, fra 1 890 kr. Usikker? Test gratis med ett bilde først.",
-    ctaPrimary: "Bestill bildeløft",
-    ctaSecondary: "Få et gratis prøvebilde",
+    // The free sample is the main call to action: no risk for a first-time customer.
+    ctaPrimary: "Få et gratis prøvebilde",
+    ctaSecondary: "Bestill bildeløft",
     beats: [
       {
         eyebrow: "Bildeløft",
