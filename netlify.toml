@@ -10,7 +10,7 @@
 # the Next.js Runtime manages that itself.
 
 # Pre-sized photos (public/images/site). Cached for 30 days in browsers and
-# on the CDN; give a replaced image a new name (see scripts/build-images.cjs).
+# on the CDN; give a replaced image a new name (see scripts/build-images.mjs).
 [[headers]]
   for = "/images/site/*"
   [headers.values]

@@ -8,14 +8,17 @@
  * Widths match next.config.ts (deviceSizes / imageSizes) and the loader in
  * src/lib/image-loader.ts. Run after adding or replacing a master image:
  *
- *   node scripts/build-images.cjs
+ *   node scripts/build-images.mjs
  *
  * If you replace an image, give the master a new name: the files are cached
  * for 30 days.
  */
-const fs = require("node:fs");
-const path = require("node:path");
-const sharp = require("sharp");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SRC = path.join(__dirname, "..", "assets", "images");
 const DIR = path.join(__dirname, "..", "public", "images", "site");
@@ -39,7 +42,7 @@ async function variants(src, name, widths, quality) {
   return total;
 }
 
-(async () => {
+await (async () => {
   let total = 0;
   for (const f of fs.readdirSync(SRC)) {
     if (!/^[a-z-]+\.webp$/.test(f)) continue;

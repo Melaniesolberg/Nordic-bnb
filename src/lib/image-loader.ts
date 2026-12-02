@@ -1,6 +1,6 @@
 /**
  * next/image loader for the site's photos. Every size is a ready-made WebP
- * file in public/images/site (made by scripts/build-images.cjs), so images
+ * file in public/images/site (made by scripts/build-images.mjs), so images
  * are plain static files on Netlify's CDN: no resizing or format conversion
  * happens when a visitor opens the page.
  *

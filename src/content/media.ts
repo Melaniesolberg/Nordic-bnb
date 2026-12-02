@@ -1,7 +1,7 @@
 /**
  * Site imagery. Each entry names a photo; the actual files are ready-made
  * WebP sizes in public/images/site (e.g. living-after-828.webp), made from
- * the masters in assets/images by scripts/build-images.cjs and picked per
+ * the masters in assets/images by scripts/build-images.mjs and picked per
  * screen width by src/lib/image-loader.ts. They are plain static files on
  * the site's own CDN: nothing is converted or fetched from elsewhere.
  *
