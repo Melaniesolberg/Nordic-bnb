@@ -5,12 +5,19 @@ import { isSupabaseConfigured } from "@/lib/crm/config";
 import { signOut } from "@/lib/crm/actions";
 import { redirect } from "next/navigation";
 
+// Daily work first; set-up pages under «Mer».
 const NAV = [
-  { href: "/admin", label: "Oversikt" },
+  { href: "/admin", label: "I dag" },
+  { href: "/admin/outreach", label: "Godkjenn" },
+  { href: "/admin/orders", label: "Bestillinger" },
+  { href: "/admin/samples", label: "Prøvebilder" },
   { href: "/admin/prospects", label: "Kunder" },
-  { href: "/admin/research", label: "Research" },
-  { href: "/admin/outreach", label: "Outreach" },
-  { href: "/admin/reports", label: "Rapporter" },
+  { href: "/admin/marketing", label: "Markedsføring" },
+  { href: "/admin/finance", label: "Økonomi" },
+] as const;
+const MORE = [
+  { href: "/admin/research", label: "Finn kunder manuelt" },
+  { href: "/admin/reports", label: "Ukerapport" },
   { href: "/admin/import", label: "Import / eksport" },
   { href: "/admin/settings", label: "Innstillinger" },
 ] as const;
@@ -35,11 +42,23 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
               </Link>
             ))}
           </nav>
-          <form action={signOut} className="ml-auto shrink-0 md:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-1 md:ml-0">
+              <details className="relative">
+                <summary className="cursor-pointer list-none whitespace-nowrap rounded-md px-2.5 py-1.5 text-charcoal/75 hover:bg-charcoal/5">Mer ▾</summary>
+                <div className="absolute right-0 z-40 mt-1 w-52 rounded-md border border-charcoal/10 bg-white p-1 shadow-lg">
+                  {MORE.map((n) => (
+                    <Link key={n.href} href={n.href} className="block rounded px-3 py-2 text-sm text-charcoal/80 hover:bg-charcoal/5">
+                      {n.label}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+          <form action={signOut} className="shrink-0">
             <button type="submit" className="rounded-md px-2.5 py-1.5 text-sm text-charcoal/65 hover:bg-charcoal/5" title={session.email}>
               Logg ut
             </button>
           </form>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">

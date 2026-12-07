@@ -4,7 +4,7 @@ import { isoDaysFromNow } from "@/lib/crm/time";
 import { CHANNELS, SEGMENTS, SERVICES, STATUSES } from "@/lib/crm/constants";
 import type { ActivityRow, CompanyRow, DashboardStats } from "@/lib/crm/types";
 import { TodayPanel } from "@/components/admin/today";
-import { Card, PageHeader, ScoreBadge, Stat, StatusBadge, btnPrimary, btnSecondary, dateTime, nok } from "@/components/admin/ui";
+import { Card, PageHeader, ScoreBadge, Stat, StatusBadge, dateTime, nok } from "@/components/admin/ui";
 
 export const metadata = { title: "Oversikt" };
 
@@ -54,18 +54,7 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader
-        title="Oversikt"
-        description="Potensielle kunder, pipeline og salg. Ingenting sendes uten at du har godkjent det."
-        actions={
-          <>
-            <Link href="/admin/research" className={btnPrimary}>Finn nye kunder</Link>
-            <Link href="/admin/outreach" className={btnSecondary}>
-              Til godkjenning ({s.awaiting_approval ?? 0})
-            </Link>
-          </>
-        }
-      />
+      <PageHeader title="I dag" description="Ta oppgavene ovenfra og ned. Ingenting sendes uten at du har godkjent det." />
 
       <TodayPanel supabase={supabase} />
 

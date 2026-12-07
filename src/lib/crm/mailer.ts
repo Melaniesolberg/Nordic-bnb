@@ -9,6 +9,7 @@ export async function sendMail(opts: {
   unsubscribeUrl: string | null;
   /** Message-ID of the earlier mail, so a follow-up lands in the same thread. */
   inReplyTo?: string | null;
+  attachments?: { filename: string; content: Buffer; contentType: string }[];
 }): Promise<{ messageId: string }> {
   if (!isSmtpConfigured()) throw new Error("SMTP er ikke satt opp.");
   const transport = nodemailer.createTransport({
@@ -30,6 +31,7 @@ export async function sendMail(opts: {
     text: opts.text,
     inReplyTo: opts.inReplyTo || undefined,
     references: opts.inReplyTo || undefined,
+    attachments: opts.attachments,
     headers,
   });
   return { messageId: info.messageId };

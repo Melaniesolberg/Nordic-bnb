@@ -1,5 +1,7 @@
 # Eiendomly CRM og outreach
 
+> **Start her:** [OPPSETT.md](OPPSETT.md) (steg for steg) · [AUTOPILOT.md](AUTOPILOT.md) (daglig drift og testliste) · [BESLUTNINGER.md](BESLUTNINGER.md) (hvorfor ting er som de er)
+
 Internt kundesystem på `/admin`. Den offentlige nettsiden er ikke endret, bortsett fra at `robots.txt` nå ber søkemotorer holde seg unna `/admin` og `/api/`.
 
 **Viktig:** Ingenting sendes automatisk. AI skriver bare utkast. Hver e-post må godkjennes og sendes manuelt, og sending er sperret helt til `OUTREACH_SENDING_ENABLED=true` settes etter at systemet er testet.

@@ -38,6 +38,14 @@ export interface CompanyRow {
   notes: string | null;
   recurring_potential: number | null;
   priority: number | null;
+  purchase_likelihood: number | null;
+  improvement_potential: number | null;
+  photo_quality: number | null;
+  photo_issues: string[];
+  units_estimate: number | null;
+  units_evidence: string | null;
+  services_offered: string[];
+  contact_channel: "email" | "contact_form" | "phone" | "none" | null;
   last_contacted_at: string | null;
   replied_at: string | null;
   needs_review: boolean;
@@ -64,6 +72,7 @@ export interface MessageRow {
   auto_approved: boolean;
   replied_at: string | null;
   bounced_at: string | null;
+  sample_image_id: string | null;
   created_at: string;
   companies?: Pick<
     CompanyRow,

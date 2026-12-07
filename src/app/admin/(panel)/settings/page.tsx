@@ -31,6 +31,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
     ["AI-analyse (Claude)", s.ai, `ANTHROPIC_API_KEY · modell ${crmEnv.anthropicModel}`],
     ["E-postserver (SMTP)", s.smtp, "SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, OUTREACH_FROM"],
     ["Innboks (IMAP: svar, avmelding, retur)", s.imap, "IMAP_HOST, IMAP_PORT, IMAP_USER, IMAP_PASSWORD"],
+    ["Bestillinger fra nettsiden inn i CRM", s.forms, "NETLIFY_FORMS_WEBHOOK_SECRET + webhook i Netlify Forms"],
     ["Avmeldingslenke", s.unsubscribe, "UNSUBSCRIBE_SECRET"],
     ["n8n-webhook (valgfritt)", s.n8n, "N8N_WEBHOOK_SECRET (+ N8N_EVENTS_WEBHOOK_URL)"],
     ["Utsending slått på", s.sending, "OUTREACH_SENDING_ENABLED=true – først etter test"],

@@ -23,6 +23,8 @@ export interface CrmSettings {
   minutes_per_activity: Record<string, number>;
   delivery_minutes: Partial<Record<Service, number>>;
   direct_cost_nok: Partial<Record<Service, number>>;
+  monthly_revenue_goal_nok?: number;
+  average_order_estimate_nok?: number;
   updated_at: string;
 }
 
@@ -35,5 +37,7 @@ export async function loadSettings(supabase: SupabaseClient): Promise<CrmSetting
     ai_daily_budget_nok: Number(data.ai_daily_budget_nok),
     ai_monthly_budget_nok: Number(data.ai_monthly_budget_nok),
     usd_nok_rate: Number(data.usd_nok_rate),
+    monthly_revenue_goal_nok: data.monthly_revenue_goal_nok === undefined ? 100000 : Number(data.monthly_revenue_goal_nok),
+    average_order_estimate_nok: data.average_order_estimate_nok === undefined ? 2500 : Number(data.average_order_estimate_nok),
   };
 }

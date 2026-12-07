@@ -12,6 +12,8 @@ import {
 } from "@/lib/crm/actions";
 import { ACTIVITY_TYPES, CHANNELS, CONTACT_BASIS, SEGMENTS, SERVICES, SERVICE_PRICE_NOK, STATUSES } from "@/lib/crm/constants";
 import type { ActivityRow, CompanyRow, DealRow, MessageRow } from "@/lib/crm/types";
+import { PHOTO_ISSUES } from "@/lib/crm/ai";
+import { CONTACT_CHANNEL_LABEL } from "@/lib/crm/research";
 import { isOutreachSendingEnabled, isSmtpConfigured, configStatus } from "@/lib/crm/config";
 import { sendBlockers, suppressionKeys } from "@/lib/crm/outreach";
 import { MessageActions } from "@/components/admin/message-actions";
@@ -51,7 +53,7 @@ export default async function ProspectPage({ params, searchParams }: PageProps<"
     : { data: [] as { value: string }[] };
   const suppressedSet = new Set((suppressed ?? []).map((s) => s.value));
   const cfg = configStatus();
-  const analysis = company.analysis as { website_checked?: { url?: string; ok?: boolean; robots_blocked?: boolean; error?: string | null } | null; email_source?: string | null; model?: string; recurring_reason?: string; error?: string } | null;
+  const analysis = company.analysis as { website_checked?: { url?: string; ok?: boolean; robots_blocked?: boolean; error?: string | null } | null; email_source?: string | null; model?: string; recurring_reason?: string; error?: string; photo_notes?: string; photos_checked?: string[] } | null;
   const returnTo = `/admin/prospects/${id}`;
 
   return (
@@ -106,6 +108,32 @@ export default async function ProspectPage({ params, searchParams }: PageProps<"
                     {company.priority !== null && <span className="text-charcoal/55"> · prioritet {company.priority}</span>}
                   </p>
                 )}
+                <dl className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-md bg-charcoal/[0.03] p-3 text-xs sm:grid-cols-4">
+                  <div><dt className="text-charcoal/55">Kjøpssjanse</dt><dd className="font-medium">{company.purchase_likelihood ?? "–"}</dd></div>
+                  <div><dt className="text-charcoal/55">Forbedringspotensial</dt><dd className="font-medium">{company.improvement_potential ?? "–"}</dd></div>
+                  <div><dt className="text-charcoal/55">Bildekvalitet</dt><dd className="font-medium">{company.photo_quality ?? "ikke vurdert"}</dd></div>
+                  <div>
+                    <dt className="text-charcoal/55">Boliger</dt>
+                    <dd className="font-medium" title={company.units_evidence ?? undefined}>{company.units_estimate ?? "ukjent"}</dd>
+                  </div>
+                </dl>
+                {company.units_evidence && <p className="text-xs text-charcoal/60">Antall boliger: {company.units_evidence}</p>}
+                {company.photo_issues?.length > 0 && (
+                  <p className="flex flex-wrap gap-1.5">
+                    {company.photo_issues.map((i) => <Badge key={i} color="amber">{PHOTO_ISSUES[i as keyof typeof PHOTO_ISSUES] ?? i}</Badge>)}
+                  </p>
+                )}
+                {analysis?.photo_notes && <p className="text-charcoal/75"><span className="font-medium">Bildene:</span> {analysis.photo_notes}</p>}
+                {analysis?.photos_checked && analysis.photos_checked.length > 0 && (
+                  <p className="text-xs text-charcoal/60">
+                    Vurderte bilder:{" "}
+                    {analysis.photos_checked.map((u, i) => (
+                      <a key={u} href={u} target="_blank" rel="noreferrer noopener" className="mr-2 underline">bilde {i + 1}</a>
+                    ))}
+                  </p>
+                )}
+                {company.services_offered?.length > 0 && <p className="text-xs text-charcoal/60">Tilbyr: {company.services_offered.join(" · ")}</p>}
+                {company.contact_channel && <p className="text-xs text-charcoal/60">Kontaktkanal: {CONTACT_CHANNEL_LABEL[company.contact_channel]}</p>}
                 <p className="text-xs text-charcoal/55">
                   Analysert {dateTime(company.analyzed_at)}
                   {analysis?.model ? ` · ${analysis.model}` : ""}

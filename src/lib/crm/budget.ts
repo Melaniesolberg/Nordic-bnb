@@ -205,23 +205,59 @@ export async function recordAiUsage(
 
 /** How likely each segment is to become a repeat customer, all else equal. */
 export const SEGMENT_WEIGHT: Record<Segment, number> = {
-  real_estate_agent: 1,
   airbnb_manager: 1,
   professional_landlord: 0.95,
-  hotel: 0.85,
+  hotel: 0.9,
+  real_estate_agent: 0.9,
   developer: 0.8,
   photographer: 0.65,
   stylist: 0.65,
   other: 0.5,
 };
 
+/** Points for portfolio size: one relationship, many orders. Unknown = neutral. */
+export function unitsPoints(units: number | null): number {
+  if (units === null || units === undefined) return 40;
+  if (units <= 1) return 10;
+  if (units < 10) return 50;
+  if (units <= 100) return 100; // the sweet spot: 10–100 homes, no in-house photo team
+  return 75;
+}
+
 /**
- * Priority 0–100 for the approval queue: purchase likelihood and recurring
- * potential, weighted by segment. Companies we cannot lawfully e-mail
- * (no shared address) are pushed down, not hidden.
+ * Lead score 0–100, from the AI's sub-assessments. Kept as a plain weighted
+ * sum so the reason for a score can always be read back:
+ * 35 % purchase likelihood, 25 % improvement potential (photos),
+ * 25 % recurring potential, 15 % portfolio size.
  */
-export function computePriority(i: { score: number; recurring: number; segment: Segment; hasGenericEmail: boolean }): number {
-  const base = 0.55 * i.score + 0.45 * i.recurring;
-  const p = base * (SEGMENT_WEIGHT[i.segment] ?? 0.5) * (i.hasGenericEmail ? 1 : 0.7);
+export function computeLeadScore(i: {
+  relevant: boolean;
+  purchase: number;
+  improvement: number;
+  recurring: number;
+  units: number | null;
+}): number {
+  if (!i.relevant) return Math.min(20, Math.round(i.purchase * 0.2));
+  const s = 0.35 * i.purchase + 0.25 * i.improvement + 0.25 * i.recurring + 0.15 * unitsPoints(i.units);
+  return Math.max(0, Math.min(100, Math.round(s)));
+}
+
+/**
+ * Priority 0–100 for the approval queue: lead score weighted by segment.
+ * Airbnb managers and landlords with 10–100 homes get a bonus (one
+ * customer, many orders). Companies we cannot lawfully e-mail (no shared
+ * address) are pushed down, not hidden.
+ */
+export function computePriority(i: {
+  score: number;
+  recurring: number;
+  segment: Segment;
+  hasGenericEmail: boolean;
+  units?: number | null;
+}): number {
+  const base = 0.7 * i.score + 0.3 * i.recurring;
+  const portfolioBonus =
+    ["airbnb_manager", "professional_landlord"].includes(i.segment) && i.units != null && i.units >= 10 && i.units <= 100 ? 12 : 0;
+  const p = (base * (SEGMENT_WEIGHT[i.segment] ?? 0.5) + portfolioBonus) * (i.hasGenericEmail ? 1 : 0.7);
   return Math.max(0, Math.min(100, Math.round(p)));
 }

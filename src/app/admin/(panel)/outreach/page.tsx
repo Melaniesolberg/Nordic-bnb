@@ -6,9 +6,10 @@ import { crmEnv, isOutreachSendingEnabled, isSmtpConfigured } from "@/lib/crm/co
 import { approvalBlockers, sendBlockers, suppressionKeys } from "@/lib/crm/outreach";
 import { isGenericEmail } from "@/lib/crm/normalize";
 import { approveMany, requestSend } from "@/lib/crm/actions";
+import { saveAndApproveMessage } from "@/lib/crm/actions-growth";
 import { MessageActions } from "@/components/admin/message-actions";
 import { BulkBar } from "@/components/admin/bulk-bar";
-import { Badge, Flash, PageHeader, ScoreBadge, btnAccent, btnPrimary, dateTime, sp } from "@/components/admin/ui";
+import { Badge, Flash, PageHeader, ScoreBadge, btnAccent, btnPrimary, btnSecondary, dateTime, input, sp } from "@/components/admin/ui";
 
 export const metadata = { title: "Outreach" };
 
@@ -155,6 +156,22 @@ export default async function OutreachPage({ searchParams }: PageProps<"/admin/o
                     </summary>
                     <p className="whitespace-pre-line text-sm text-charcoal/80">{m.body}</p>
                   </details>
+                  {m.sample_image_id && <p className="mt-2 text-xs text-sky-800">📎 Før/etter-bilde legges ved</p>}
+                  {m.status === "draft" && (
+                    <details className="mt-2">
+                      <summary className="cursor-pointer text-xs font-medium text-charcoal/70 underline">Rediger</summary>
+                      <form action={saveAndApproveMessage} className="mt-2 space-y-2">
+                        <input type="hidden" name="id" value={m.id} />
+                        <input type="hidden" name="return_to" value={returnTo} />
+                        <input name="subject" defaultValue={m.subject} maxLength={120} required className={input} aria-label="Emne" />
+                        <textarea name="body" defaultValue={m.body} rows={9} required className={input} aria-label="Tekst" />
+                        <div className="flex flex-wrap gap-2">
+                          <button type="submit" name="approve" value="1" className={btnPrimary} disabled={blockers.length > 0}>Lagre og godkjenn</button>
+                          <button type="submit" name="approve" value="0" className={btnSecondary}>Bare lagre</button>
+                        </div>
+                      </form>
+                    </details>
+                  )}
                   {m.error && <p className="mt-2 text-xs text-red-700">{m.error}</p>}
                   {m.send_requested_at && m.status === "approved" && <p className="mt-2 text-xs text-sky-800">I sendekø siden {dateTime(m.send_requested_at)}</p>}
                   <MessageActions id={m.id} status={m.status} blockers={blockers} returnTo={returnTo} companyId={m.company_id} />

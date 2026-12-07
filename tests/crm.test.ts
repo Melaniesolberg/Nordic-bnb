@@ -212,3 +212,155 @@ test("approval checks each message's own contact basis", () => {
   assert.ok(approvalBlockers({ ...ok, suppressed: true }).length);
   assert.ok(approvalBlockers({ ...ok, messageStatus: "approved" }).length);
 });
+
+// --- Growth: scoring, photos, inbound orders, tasks, finance -----------------
+import { createHash, createHmac } from "node:crypto";
+import { computeLeadScore, unitsPoints } from "@/lib/crm/budget";
+import { contactChannelFor } from "@/lib/crm/research";
+import { imageCandidates } from "@/lib/crm/website";
+import { channelFromUtm, parseSubmission, verifyNetlifySignature } from "@/lib/crm/inbound";
+import { rankTasks } from "@/lib/crm/tasks";
+import { computeMonth } from "@/lib/crm/finance";
+import { weightedSegments } from "@/lib/crm/worker/run";
+
+test("lead score: weighted, portfolio of 10–100 homes scores highest", () => {
+  assert.equal(unitsPoints(null), 40);
+  assert.equal(unitsPoints(40), 100);
+  assert.ok(unitsPoints(3) < unitsPoints(40) && unitsPoints(500) < unitsPoints(40));
+  const base = { relevant: true, purchase: 70, improvement: 80, recurring: 80 };
+  assert.ok(computeLeadScore({ ...base, units: 40 }) > computeLeadScore({ ...base, units: null }));
+  assert.ok(computeLeadScore({ ...base, relevant: false, units: 40 }) <= 20);
+  assert.equal(computeLeadScore({ relevant: true, purchase: 100, improvement: 100, recurring: 100, units: 50 }), 100);
+});
+
+test("priority: Airbnb manager with 10–100 homes gets a bonus", () => {
+  const common = { score: 60, recurring: 70, hasGenericEmail: true };
+  const withPortfolio = computePriority({ ...common, segment: "airbnb_manager", units: 35 });
+  const without = computePriority({ ...common, segment: "airbnb_manager", units: null });
+  const agent = computePriority({ ...common, segment: "real_estate_agent", units: 35 });
+  assert.ok(withPortfolio > without && withPortfolio > agent);
+});
+
+test("contact channel comes from what the code found, best lawful first", () => {
+  assert.equal(contactChannelFor({ genericEmail: true, contactForm: true, phone: true }), "email");
+  assert.equal(contactChannelFor({ genericEmail: false, contactForm: true, phone: true }), "contact_form");
+  assert.equal(contactChannelFor({ genericEmail: false, contactForm: false, phone: false }), "none");
+});
+
+test("photo candidates: og:image and largest srcset; logos, icons and SVG skipped", () => {
+  const html = `<meta property="og:image" content="/img/hero.jpg">
+    <img src="/logo.png" alt="Firma logo"><img src="/icons/star.svg">
+    <img class="site-logo" src="/brand.jpg">
+    <img srcset="/a-480.jpg 480w, /a-1600.jpg 1600w, /a-960.jpg 960w" src="/a-480.jpg">
+    <img data-src="https://cdn.example.no/leilighet-12.webp">`;
+  assert.deepEqual(imageCandidates([html], ["https://firma.no/"]), [
+    "https://firma.no/img/hero.jpg",
+    "https://firma.no/a-1600.jpg",
+    "https://cdn.example.no/leilighet-12.webp",
+  ]);
+});
+
+function netlifySig(secret: string, body: string, claims: Record<string, unknown> = {}) {
+  const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const h = b64({ alg: "HS256", typ: "JWT" });
+  const p = b64({ iss: "netlify", sha256: createHash("sha256").update(body).digest("hex"), ...claims });
+  return `${h}.${p}.${createHmac("sha256", secret).update(`${h}.${p}`).digest("base64url")}`;
+}
+
+test("Netlify form webhook: only correctly signed bodies pass", () => {
+  const body = JSON.stringify({ id: "abc" });
+  assert.equal(verifyNetlifySignature("s3cret", body, netlifySig("s3cret", body)), true);
+  assert.equal(verifyNetlifySignature("s3cret", body + " ", netlifySig("s3cret", body)), false); // body changed
+  assert.equal(verifyNetlifySignature("other", body, netlifySig("s3cret", body)), false); // wrong secret
+  assert.equal(verifyNetlifySignature("s3cret", body, netlifySig("s3cret", body, { iss: "evil" })), false);
+  assert.equal(verifyNetlifySignature("s3cret", body, null), false);
+  assert.equal(verifyNetlifySignature("", body, netlifySig("", body)), false);
+});
+
+test("form submissions: sample vs order, consent, segment, spam", () => {
+  const sample = parseSubmission({
+    id: "n1",
+    created_at: "2026-12-07T10:00:00Z",
+    data: { name: "Kari", email: "Kari@Example.no", service: "Gratis prøvebilde (1 bilde)", customer_type: "Airbnb-vert", marketing_consent: "on", utm_source: "google", utm_medium: "cpc" },
+  });
+  assert.equal(sample?.kind, "sample");
+  assert.equal(sample?.email, "kari@example.no");
+  assert.equal(sample?.segment, "airbnb_manager");
+  assert.equal(sample?.marketingConsent, true);
+  assert.equal(sample?.channel, "google_ads");
+  const order = parseSubmission({ id: "n2", data: { service: "Photo Boost", customer_type: "Hotel" } });
+  assert.equal(order?.kind, "order");
+  assert.equal(order?.service, "photo_boost");
+  assert.equal(order?.marketingConsent, false);
+  assert.equal(parseSubmission({ id: "n3", data: { service: "Jeg er usikker" } })?.kind, "question");
+  assert.equal(parseSubmission({ id: "n4", data: { "bot-field": "spam" } }), null);
+  assert.equal(parseSubmission({ data: {} }), null);
+  assert.equal(channelFromUtm("facebook", "paid"), "meta_ads");
+  assert.equal(channelFromUtm(null, null), "organic");
+});
+
+test("today's tasks: money first, quick wins before slow ones", () => {
+  const tasks = rankTasks({
+    averageOrder: 2500,
+    orders: [{ id: "o1", name: "Fjell AS", service: "Bildeløft", amount: 1890 }],
+    sampleRequests: [{ id: "s1", name: "Kari", companyId: "c1" }],
+    replies: [{ id: "c2", name: "Megler AS", value: 9900 }],
+    samplesToApprove: 1,
+    samplesMissingEdit: 0,
+    draftsToApprove: 12,
+    followUpDrafts: 2,
+    approvedUnsent: 5,
+    sendingEnabled: false,
+    interestedWithoutDeal: [],
+    followUpsDue: 0,
+    marketingDrafts: 3,
+  });
+  assert.equal(tasks[0].key, "reply-c2"); // 9 900 × 0.3
+  assert.equal(tasks[1].key, "order-o1");
+  assert.ok(!tasks.some((t) => t.key === "send"), "no send task while sending is off");
+  assert.equal(tasks.at(-1)?.key, "marketing");
+});
+
+test("finance: actual, estimate and forecast are kept apart", () => {
+  const r = computeMonth({
+    year: 2026,
+    month: 12,
+    now: new Date("2026-12-16T11:00:00Z"),
+    goal: 100000,
+    wonThisMonth: [
+      { company_id: "a", service: "photo_boost", amount_nok: 1890, closed_at: "2026-12-02T10:00:00Z", direct_cost_nok: null },
+      { company_id: "a", service: "virtual_staging", amount_nok: 2380, closed_at: "2026-12-09T10:00:00Z", direct_cost_nok: 30 },
+      { company_id: "b", service: "manager_plan", amount_nok: 4900, closed_at: "2026-12-10T10:00:00Z", direct_cost_nok: null },
+    ],
+    wonCountByCompany: { a: 3, b: 1 },
+    newCustomerIds: ["b"],
+    aiCostNok: 120,
+    marketingCostNok: 880,
+    openPipeline: [{ amount_nok: 9900, probability: 50 }],
+    contacted90d: 40,
+    customers90d: 2,
+    directCostDefaults: { photo_boost: 20, manager_plan: 100 },
+    averageOrderFallback: 2500,
+  });
+  assert.equal(r.revenue.value, 9170);
+  assert.equal(r.revenue.kind, "faktisk");
+  assert.equal(r.payingCustomers.value, 2);
+  assert.equal(r.repeatCustomers.value, 1);
+  assert.equal(r.directCost.value, 150);
+  assert.equal(r.profit.kind, "estimat");
+  assert.equal(r.profit.value, 9170 - 1000 - 150);
+  assert.equal(r.costPerNewCustomer.value, 1000);
+  assert.equal(r.runRate.kind, "prognose");
+  assert.ok((r.runRate.value ?? 0) > 9170);
+  assert.equal(r.weightedPipeline.value, 4950);
+  assert.equal(r.conversion90d.value, 0.05);
+  assert.equal(r.ordersToGoal.value, Math.ceil((100000 - 9170) / (9170 / 3)));
+});
+
+test("discovery rotation favours recurring segments", () => {
+  const order = weightedSegments(["airbnb_manager", "professional_landlord", "hotel", "real_estate_agent", "other", "bogus"]);
+  assert.equal(order.filter((s) => s === "airbnb_manager").length, 3);
+  assert.equal(order.filter((s) => s === "real_estate_agent").length, 1);
+  assert.deepEqual(order.slice(0, 4), ["airbnb_manager", "professional_landlord", "hotel", "real_estate_agent"]);
+  assert.ok(!order.includes("other" as never));
+});

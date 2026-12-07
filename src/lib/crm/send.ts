@@ -5,6 +5,7 @@ import { approvalBlockers, sendBlockers, suppressionKeys, withFooter } from "@/l
 import { sendMail } from "@/lib/crm/mailer";
 import { unsubscribeToken } from "@/lib/crm/signing";
 import { emitEvent } from "@/lib/crm/n8n";
+import { downloadSampleFile, sampleStorage } from "@/lib/crm/samples";
 import type { CompanyRow, MessageRow } from "@/lib/crm/types";
 
 /**
@@ -72,6 +73,25 @@ export async function deliverMessage(
     inReplyTo = parent.provider_message_id ?? null;
   }
 
+  // An attached sample image must be approved and belong to this company.
+  let attachments: { filename: string; content: Buffer; contentType: string }[] | undefined;
+  if (m.sample_image_id) {
+    const { data: sample } = await supabase
+      .from("sample_images")
+      .select("id, company_id, status, composite_path")
+      .eq("id", m.sample_image_id)
+      .maybeSingle();
+    if (!sample || sample.company_id !== m.company_id || !["approved", "sent"].includes(sample.status) || !sample.composite_path)
+      return { ok: false, code: "blocked", reason: "Prøvebildet er ikke godkjent." };
+    try {
+      attachments = [
+        { filename: "for-og-etter-eiendomly.jpg", content: await downloadSampleFile(sampleStorage(), sample.composite_path), contentType: "image/jpeg" },
+      ];
+    } catch {
+      return { ok: false, code: "blocked", reason: "Fant ikke prøvebildet i lagringen." };
+    }
+  }
+
   const to = normalizeEmail(m.to_email)!;
   const unsubscribeUrl = unsubscribeUrlFor(to);
 
@@ -92,7 +112,9 @@ export async function deliverMessage(
       text: withFooter(m.body, unsubscribeUrl),
       unsubscribeUrl,
       inReplyTo,
+      attachments,
     });
+    if (m.sample_image_id) await supabase.from("sample_images").update({ status: "sent" }).eq("id", m.sample_image_id);
     await supabase.from("outreach_messages").update({ provider_message_id: messageId, send_requested_at: null }).eq("id", id);
     await supabase.from("activities").insert({
       company_id: m.company_id,

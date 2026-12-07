@@ -210,6 +210,23 @@ async function followUpStep(supabase: SupabaseClient, settings: CrmSettings, sta
 
 // --- 4. Research -----------------------------------------------------------
 
+/** How many searches each segment gets per round: recurring customers first. */
+const DISCOVERY_WEIGHT: Partial<Record<Segment, number>> = {
+  airbnb_manager: 3,
+  professional_landlord: 2,
+  hotel: 2,
+  real_estate_agent: 1,
+};
+
+/** Segments repeated by weight, interleaved (a, b, c, a, b, c, a, ...). */
+export function weightedSegments(selected: string[]): Exclude<Segment, "other">[] {
+  const valid = selected.filter((s): s is Exclude<Segment, "other"> => s in SEGMENTS && s !== "other");
+  const rounds = Math.max(1, ...valid.map((s) => DISCOVERY_WEIGHT[s] ?? 1));
+  const out: Exclude<Segment, "other">[] = [];
+  for (let r = 0; r < rounds; r++) for (const s of valid) if (r < (DISCOVERY_WEIGHT[s] ?? 1)) out.push(s);
+  return out;
+}
+
 interface DiscoveryCursor {
   segment: number;
   page: Record<string, number>;
@@ -276,7 +293,7 @@ async function researchStep(supabase: SupabaseClient, settings: CrmSettings, dea
 }
 
 async function discover(supabase: SupabaseClient, settings: CrmSettings, wanted: number, deadline: number): Promise<number> {
-  const segments = settings.discovery_segments.filter((s): s is Exclude<Segment, "other"> => s in SEGMENTS && s !== "other");
+  const segments = weightedSegments(settings.discovery_segments);
   if (!segments.length) return 0;
   const { data: row } = await supabase.from("worker_state").select("value").eq("key", "discovery").maybeSingle();
   const cursor: DiscoveryCursor = (row?.value as DiscoveryCursor | undefined) ?? { segment: 0, page: {} };

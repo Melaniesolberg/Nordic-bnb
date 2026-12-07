@@ -89,7 +89,7 @@ const FLASH: Record<string, string> = {
   amount: "Ugyldig beløp.",
   none: "Velg minst ett selskap.",
   brreg: "Brønnøysundregistrene svarte ikke. Prøv igjen om litt.",
-  ai: "AI-analysen feilet.",
+  ai: "AI-feil:",
   state: "Meldingen har endret status. Last siden på nytt.",
   noemail: "Meldingen mangler gyldig e-postadresse.",
   dnc: "Selskapet har reservert seg eller takket nei.",
@@ -103,7 +103,14 @@ const FLASH: Record<string, string> = {
   blocked_approve: "Kan ikke godkjenne:",
   sending_off: "Utsending er slått av (OUTREACH_SENDING_ENABLED).",
   worker: "Bakgrunnsjobben kunne ikke startes nå (CRM_WORKER_SECRET mangler eller Netlify svarte ikke).",
-  migration: "Databasen mangler autopilot-tabellene. Kjør migreringen 20261127000000_crm_autopilot.sql.",
+  migration: "Databasen mangler tabeller. Kjør alle filene i supabase/migrations i Supabase (i rekkefølge).",
+  sample_company: "Velg hvilken kunde prøvebildet gjelder.",
+  sample_permission: "Prøvebilder krever dokumentert rett til å bruke bildet: velg grunnlag og skriv hvor og når.",
+  upload: "Opplastingen feilet:",
+  sample_created: "Originalen er lagret. Last opp den redigerte versjonen når den er klar.",
+  sample_ready: "Før/etter-bildet er laget. Se over og godkjenn.",
+  sample_approved: "Godkjent. Lag e-post med bildet når du vil sende det.",
+  sample_rejected: "Prøvebildet er avvist.",
 };
 
 export function Flash({ ok, error, detail }: { ok?: string; error?: string; detail?: string }) {
@@ -124,6 +131,8 @@ export function Flash({ ok, error, detail }: { ok?: string; error?: string; deta
   } else if (ok?.startsWith("queued:")) {
     const [, n] = ok.split(":");
     text = `${n} meldinger er lagt i sendekø. Bakgrunnsjobben sender dem én og én de neste minuttene.`;
+  } else if (ok?.startsWith("drafts:")) {
+    text = `${ok.split(":")[1]} nye utkast er laget. Ingenting er publisert.`;
   } else if (ok === "worker") {
     text = "Bakgrunnsjobben er startet. Se «Siste kjøringer» om et par minutter.";
   } else {

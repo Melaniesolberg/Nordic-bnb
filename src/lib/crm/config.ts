@@ -23,6 +23,7 @@ export const crmEnv = {
   unsubscribeSecret: process.env.UNSUBSCRIBE_SECRET ?? "",
   siteUrl: process.env.CRM_SITE_URL || "https://eiendomly.no",
   workerSecret: process.env.CRM_WORKER_SECRET ?? "",
+  formsWebhookSecret: process.env.NETLIFY_FORMS_WEBHOOK_SECRET ?? "",
 };
 
 /** The background function's address (Netlify sets URL at runtime). */
@@ -73,6 +74,7 @@ export function configStatus() {
     n8n: Boolean(crmEnv.n8nWebhookSecret),
     unsubscribe: Boolean(crmEnv.unsubscribeSecret),
     worker: Boolean(crmEnv.workerSecret && crmEnv.supabaseServiceRoleKey),
+    forms: Boolean(crmEnv.formsWebhookSecret && crmEnv.supabaseServiceRoleKey),
     imap: Boolean(process.env.IMAP_HOST && (process.env.IMAP_USER || process.env.SMTP_USER)),
   };
 }
