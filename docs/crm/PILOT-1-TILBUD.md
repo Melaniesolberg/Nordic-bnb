@@ -22,7 +22,7 @@ Eiendomly redigerer boligbilder: bedre lys og farger, rette linjer og rydding av
 
 For forvaltere har vi Forvalteravtalen til 4 900 kr per måned.
 
-Vil dere teste først? Send oss ett bilde, så får dere det tilbake redigert, gratis: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1&utm_content=m3utleie
+Vil dere teste først? Send oss ett bilde, så får dere det tilbake redigert, gratis: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1-m3utleie
 
 Vennlig hilsen
 Melanie Solberg
@@ -44,7 +44,7 @@ Eiendomly redigerer boligbilder: jevnt lys, riktige farger, rette linjer og rydd
 
 For kontorer med jevnlige oppdrag har vi Megleravtalen til 9 900 kr per måned. Enkeltoppdrag kan bestilles som Bildeløft til 1 890 kr for opptil 40 bilder.
 
-Vil dere teste først? Svar med ett bilde, så får dere det tilbake redigert, gratis. Eller bestill her: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1&utm_content=nylander
+Vil dere teste først? Svar med ett bilde, så får dere det tilbake redigert, gratis. Eller bestill her: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1-nylander
 
 Vennlig hilsen
 Melanie Solberg
@@ -66,7 +66,7 @@ Eiendomly redigerer boligbilder: lys, farger, rette linjer og rydding av løse g
 
 For kontorer med jevnlige oppdrag har vi Megleravtalen til 9 900 kr per måned. Enkeltoppdrag kan bestilles som Bildeløft til 1 890 kr for opptil 40 bilder.
 
-Vil dere teste først? Svar med ett bilde, så får dere det tilbake redigert, gratis. Eller bestill her: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1&utm_content=akershus
+Vil dere teste først? Svar med ett bilde, så får dere det tilbake redigert, gratis. Eller bestill her: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1-akershus
 
 Vennlig hilsen
 Melanie Solberg
@@ -88,7 +88,7 @@ Eiendomly redigerer boligbilder (lys, farger, linjer, rydding) innen 24 timer. D
 
 Digital styling koster 1 190 kr per rom. For kontorer med jevnlige oppdrag har vi Megleravtalen til 9 900 kr per måned.
 
-Vil dere teste først? Svar med ett bilde av et tomt rom, så får dere det tilbake møblert digitalt, gratis. Eller bestill her: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1&utm_content=nordvik-trondheim
+Vil dere teste først? Svar med ett bilde av et tomt rom, så får dere det tilbake møblert digitalt, gratis. Eller bestill her: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1-nordvik-trondheim
 
 Vennlig hilsen
 Melanie Solberg
@@ -110,7 +110,7 @@ Eiendomly redigerer boligbilder: lys, farger, rette linjer og rydding av løse g
 
 Bildeløft koster 1 890 kr for opptil 40 bilder. Har dere jevnlige oppdrag, finnes også Megleravtalen til 9 900 kr per måned.
 
-Vil dere teste først? Svar med ett bilde, så får dere det tilbake redigert, gratis. Eller bestill her: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1&utm_content=din-boligmegler
+Vil dere teste først? Svar med ett bilde, så får dere det tilbake redigert, gratis. Eller bestill her: eiendomly.no/bestill?utm_source=email&utm_campaign=pilot1-din-boligmegler
 
 Vennlig hilsen
 Melanie Solberg
