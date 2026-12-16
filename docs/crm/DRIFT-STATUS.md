@@ -17,7 +17,7 @@ Oppdateres underveis mens Eiendomly settes i drift. En ny Claude-økt starter he
 4. [x] Miljøvariabler i Netlify. Satt av Claude 7.12: `SUPABASE_URL`, `SUPABASE_ANON_KEY` (publishable-nøkkel), `OUTREACH_SENDING_ENABLED=false`, `NETLIFY_FORMS_WEBHOOK_SECRET`, og som hemmelige (kun produksjon) `CRM_WORKER_SECRET`, `UNSUBSCRIBE_SECRET`. `SUPABASE_SERVICE_ROLE_KEY` lagt inn av eier 8.12 (ny nøkkel; den første ble byttet fordi den havnet i chat). Webhook for skjemaet `bestilling` → `https://eiendomly.no/api/crm/forms` med JWS-nøkkel lagt inn av eier 8.12. Tas i bruk først ved neste publisering.
 5. [x] Eier kjøpte 5 dollar API-kreditt (godkjent 8.12, auto-reload av) og la `ANTHROPIC_API_KEY` inn i Netlify. `SUPABASE_SERVICE_ROLE_KEY` byttet 15.12 (ny nøkkel `netlify`; den gamle `default`, som havnet i chat, skal være slettet i Supabase).
 6. [x] Publisert 15.12. Sjekket: forside, /bildeloft, /bestill = 200; /admin/* sender til innlogging; `/api/crm/forms` avviser usignerte kall (401). Gjenstår: eier logger inn og sjekker Innstillinger, testbestilling.
-7. [ ] Pilot: 5 norske bedrifter (Airbnb-/utleieforvaltere først) – analyse av nettside og bilder, rangering, 5 salgstilbud, anbefalt tjeneste, lovlig kontaktkanal, faktisk AI-kostnad. Ingenting sendes.
+7. [x] Pilot 1 gjennomført 16.12, se `PILOT-1.md` (AI-kostnad 4,85 kr). Opprinnelig plan: 5 norske bedrifter (Airbnb-/utleieforvaltere først) – analyse av nettside og bilder, rangering, 5 salgstilbud, anbefalt tjeneste, lovlig kontaktkanal, faktisk AI-kostnad. Ingenting sendes.
 
 ## Slik publiseres det (viktig)
 
