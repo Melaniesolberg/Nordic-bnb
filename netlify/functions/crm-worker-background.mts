@@ -29,7 +29,7 @@ const worker = async (req: Request): Promise<void> => {
     const result = await runWorker({ mode, trigger, deadline: started + 13.5 * 60 * 1000 });
     console.log("CRM worker done", JSON.stringify(result));
   } catch (err) {
-    console.error("CRM worker failed", err instanceof Error ? err.message : err);
+    console.error("CRM worker failed", `node ${process.version}`, err instanceof Error ? err.message : err);
   }
 };
 
