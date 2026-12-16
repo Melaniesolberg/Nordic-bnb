@@ -2,7 +2,7 @@
   command = "npm run build"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
 # Netlify auto-detects Next.js and applies the official Next.js Runtime
 # (@netlify/plugin-nextjs) to handle SSR, image optimization, and routing
