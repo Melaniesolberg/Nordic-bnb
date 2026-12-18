@@ -31,5 +31,6 @@ Oppdateres underveis mens Eiendomly settes i drift. En ny Claude-økt starter he
 - DMARC lagt inn (`_dmarc` TXT `v=DMARC1; p=none`). mail-tester: 9/10 før DMARC.
 - Bakgrunnsjobben feilet frem til 16.12 fordi funksjonene kjørte på Node 20 (supabase-js krever Node 22). Rettet med `NODE_VERSION = "22"` og `AWS_LAMBDA_JS_RUNTIME=nodejs22.x`.
 - Test 16.12: én melding til eierens Outlook ble sendt kl. 16:01 og kom frem. Hovedbryteren var på fra 16.12 til 18.12. Ingenting annet ble sendt i den perioden. Den er nå **av** igjen (`false`, publisert 18.12).
+- 18.12: Duplikat DMARC (`p=quarantine`) funnet. Eier slo på DKIM hos Webhuset. TEST 2 (sendt 15:01) kom i innboksen uten «Ikke bekreftet». Hovedbryteren er av igjen. Totalt sendt: 2 testmeldinger, 0 til kunder.
 - Gjenstår av testlisten (AUTOPILOT.md §9): avmeldingslenke, «nei takk»-svar, retur.
 - Nylander-utkastet står som godkjent, men usendt. Det skal ikke sendes av systemet hvis eieren sender manuelt.
