@@ -24,3 +24,12 @@ Oppdateres underveis mens Eiendomly settes i drift. En ny Claude-økt starter he
 - Netlify-prosjektet bygger **ikke** automatisk når `netlify-deploy` pushes. Publisering skjer ved opplasting via Netlify-connectoren (`deploy-site` → `npx @netlify/mcp … --proxy-path …`), kjørt fra en ren `git archive` av commiten, med `NODE_USE_ENV_PROXY=1`. Krever at `mcp.netlify.com` er tillatt i Claude-miljøet (lagt til 15.12).
 - Netlify-variabelen `SECRETS_SCAN_OMIT_PATHS=.netlify/.next/cache/**` er satt fordi Turbopack-byggecachen inneholder miljøvariabler. Cachen publiseres ikke.
 - Push alltid samme commit til `netlify-deploy`, så grenen viser hva som er live.
+
+## E-post (16.–18.12)
+
+- Sender fra `melanie@eiendomly.no` via Webhuset (SMTP 465 SSL, IMAP 993, kun lesing). Passordet ligger som hemmelig `SMTP_PASSWORD` i Netlify. Innboks-innlogging virker.
+- DMARC lagt inn (`_dmarc` TXT `v=DMARC1; p=none`). mail-tester: 9/10 før DMARC.
+- Bakgrunnsjobben feilet frem til 16.12 fordi funksjonene kjørte på Node 20 (supabase-js krever Node 22). Rettet med `NODE_VERSION = "22"` og `AWS_LAMBDA_JS_RUNTIME=nodejs22.x`.
+- Test 16.12: én melding til eierens Outlook ble sendt kl. 16:01 og kom frem. Hovedbryteren var på fra 16.12 til 18.12. Ingenting annet ble sendt i den perioden. Den er nå **av** igjen (`false`, publisert 18.12).
+- Gjenstår av testlisten (AUTOPILOT.md §9): avmeldingslenke, «nei takk»-svar, retur.
+- Nylander-utkastet står som godkjent, men usendt. Det skal ikke sendes av systemet hvis eieren sender manuelt.
