@@ -34,3 +34,11 @@ Oppdateres underveis mens Eiendomly settes i drift. En ny Claude-økt starter he
 - 18.12: Duplikat DMARC (`p=quarantine`) funnet. Eier slo på DKIM hos Webhuset. TEST 2 (sendt 15:01) kom i innboksen uten «Ikke bekreftet». Hovedbryteren er av igjen. Totalt sendt: 2 testmeldinger, 0 til kunder.
 - Gjenstår av testlisten (AUTOPILOT.md §9): avmeldingslenke, «nei takk»-svar, retur.
 - Nylander-utkastet står som godkjent, men usendt. Det skal ikke sendes av systemet hvis eieren sender manuelt.
+
+## Ekte utsending (godkjent 21.12)
+
+- Eier godkjente 21.12 ekte utsending for tre pilot-tilbud: Nylander, Akershus Eiendom og Nordvik Trondheim. Alle går til felles adresser, med de forbedrede tekstene og sporingslenker. Ingen av dem var sendt manuelt fra før.
+- `OUTREACH_SENDING_ENABLED=true` er publisert 21.12 og står på til eier sier stopp. Auto-send er av. Oppfølging lages som utkast etter 5 dager og godkjennes ikke automatisk.
+- Planlagt oppgave 22.12 kl. 08:20 setter «send nå» på de tre. De sendes i kjøringen kl. 08:31.
+- M3 Utleie: kontaktes manuelt via skjema, for de har ingen felles e-post.
+- «Nei takk»-svar er ikke testet i praksis (svaret kom ikke frem). Registrering av svar («test inn») virker.
