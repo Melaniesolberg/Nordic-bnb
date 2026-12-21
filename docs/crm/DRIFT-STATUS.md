@@ -39,6 +39,6 @@ Oppdateres underveis mens Eiendomly settes i drift. En ny Claude-økt starter he
 
 - Eier godkjente 21.12 ekte utsending for tre pilot-tilbud: Nylander, Akershus Eiendom og Nordvik Trondheim. Alle går til felles adresser, med de forbedrede tekstene og sporingslenker. Ingen av dem var sendt manuelt fra før.
 - `OUTREACH_SENDING_ENABLED=true` er publisert 21.12 og står på til eier sier stopp. Auto-send er av. Oppfølging lages som utkast etter 5 dager og godkjennes ikke automatisk.
-- Planlagt oppgave 22.12 kl. 08:20 setter «send nå» på de tre. De sendes i kjøringen kl. 08:31.
+- Eier godkjente også Din Boligmegler og 9.NUT (forbedret tekst og sporingslenke). Planlagt oppgave 22.12 kl. 08:20 setter «send nå» på alle fem. De sendes i kjøringen kl. 08:31.
 - M3 Utleie: kontaktes manuelt via skjema, for de har ingen felles e-post.
 - «Nei takk»-svar er ikke testet i praksis (svaret kom ikke frem). Registrering av svar («test inn») virker.
