@@ -4,28 +4,28 @@ export const en: SiteContent = {
   meta: {
     title: "Property photos, virtual staging and sale boost | Eiendomly",
     description:
-      "Better photos of homes, cabins and hotels for FINN, Airbnb, Booking.com and your own website. Photo Boost from NOK 1,890, delivered within 24 hours.",
+      "Better photos of homes, cabins and hotels for FINN, Airbnb, Booking.com and your own website. Photo Boost from €179, delivered within 24 hours.",
   },
   seo: {
     home: {
       title: "Property photos, virtual staging and sale boost | Eiendomly",
       description:
-        "Better photos of homes, cabins and hotels for FINN, Airbnb, Booking.com and your own website. Photo Boost from NOK 1,890, delivered within 24 hours.",
+        "Better photos of homes, cabins and hotels for FINN, Airbnb, Booking.com and your own website. Photo Boost from €179, delivered within 24 hours.",
     },
     photoBoost: {
-      title: "Photo Boost for FINN and Airbnb – NOK 1,890 | Eiendomly",
+      title: "Photo Boost for FINN and Airbnb – €179 | Eiendomly",
       description:
-        "Up to 40 property photos improved for NOK 1,890, delivered within 24 hours. Three listing title suggestions included. Phone photos are fine.",
+        "Up to 40 property photos improved for €179, delivered within 24 hours. Three listing title suggestions included. Phone photos are fine.",
     },
     virtualStaging: {
-      title: "Virtual Staging – NOK 1,190 per room | Eiendomly",
+      title: "Virtual Staging – €109 per room | Eiendomly",
       description:
         "Show what an empty room could become. You choose the style, we furnish the room digitally. Labelled illustration with the original alongside.",
     },
     saleBoost: {
       title: "Sale Boost – renovation plan before selling | Eiendomly",
       description:
-        "See what simple improvements could do before a sale. Before/after illustration and a shopping list with prices, NOK 1,990 per room.",
+        "See what simple improvements could do before a sale. Before/after illustration and a shopping list with prices, €189 per room.",
     },
     order: {
       title: "Order Photo Boost or Virtual Staging | Eiendomly",
@@ -50,7 +50,7 @@ export const en: SiteContent = {
     eyebrow: "Photo Boost · Virtual Staging · Sale Boost",
     headlineLines: ["Better property photos", "for sales and rentals"],
     subline:
-      "Send us the photos you have. We get them ready for FINN, Airbnb, Booking.com or the hotel's own website – within 24 hours, from NOK 1,890. Not sure? Try one photo for free first.",
+      "Send us the photos you have. We get them ready for FINN, Airbnb, Booking.com or the hotel's own website – within 24 hours, from €179. Not sure? Try one photo for free first.",
     // The free sample is the main call to action: no risk for a first-time customer.
     ctaPrimary: "Get a free sample photo",
     ctaSecondary: "Order Photo Boost",
@@ -93,7 +93,7 @@ export const en: SiteContent = {
   showcase2: {
     eyebrow: "Virtual Staging",
     heading: "Show what an empty room could become",
-    body: "Empty rooms are hard to picture. We furnish them digitally, so buyers and tenants can see how the room could be used. NOK 1,190 per room, with the original photo alongside.",
+    body: "Empty rooms are hard to picture. We furnish them digitally, so buyers and tenants can see how the room could be used. €109 per room, with the original photo alongside.",
     hint: "Drag to compare.",
     beforeLabel: "Original photo",
     afterLabel: "Virtual Staging – illustration",
@@ -130,7 +130,7 @@ export const en: SiteContent = {
       {
         key: "photoBoost",
         title: "Photo Boost",
-        price: "NOK 1,890",
+        price: "€179",
         priceNote: "up to 40 photos",
         description: "For bright, clear photos of the property as it is today.",
         features: [
@@ -140,13 +140,13 @@ export const en: SiteContent = {
           "Delivered within 24 hours",
           "Try one photo for free first",
         ],
-        note: "Example: If you let for NOK 1,200 a night, Photo Boost has paid for itself after two nights.",
+        note: "Example: If you let for €110 a night, Photo Boost has paid for itself after two nights.",
         linkLabel: "More about Photo Boost",
       },
       {
         key: "virtualStaging",
         title: "Virtual Staging",
-        price: "NOK 1,190",
+        price: "€109",
         priceNote: "per room",
         description: "For empty rooms, or rooms where the furniture is not included.",
         features: [
@@ -155,14 +155,14 @@ export const en: SiteContent = {
           "The original photo alongside",
           "For sales and long-term rentals",
         ],
-        note: "Example: A living room and two bedrooms cost NOK 3,570. Physical staging of a three-room flat starts at NOK 16,900 with the stylists we checked.",
+        note: "Example: A living room and two bedrooms cost €327. Physical staging of a three-room flat starts at approx. €1,580 with the stylists we checked.",
         linkLabel: "More about Virtual Staging",
       },
       {
         key: "saleBoost",
         title: "Sale Boost",
-        price: "NOK 1,990",
-        priceNote: "per room, max NOK 9,900 for the whole home",
+        price: "€189",
+        priceNote: "per room, max €929 for the whole home",
         description: "For sellers who want to show what simple improvements could do in the rooms that hold the home back.",
         features: [
           "You choose the rooms, for example kitchen and bathroom",
@@ -170,7 +170,7 @@ export const en: SiteContent = {
           "Shopping list with products, prices and links",
           "What you can do yourself, and what needs a professional",
         ],
-        note: "Example: A kitchen and a bathroom cost NOK 3,980. On a NOK 3,000,000 home, that is 0.13% of the price.",
+        note: "Example: A kitchen and a bathroom cost €378. On a €280,000 home, that is 0.13% of the price.",
         linkLabel: "More about Sale Boost",
       },
     ],
@@ -186,16 +186,16 @@ export const en: SiteContent = {
         key: "brokerPlan",
         title: "Agent Plan",
         audience: "For estate agents and agencies",
-        price: "NOK 9,900",
+        price: "€929",
         pricePeriod: "per month",
-        value: "NOK 18,690",
-        savings: "You save NOK 8,790 (approx. 47%) with full use",
+        value: "€1,759",
+        savings: "You save €830 (approx. 47%) with full use",
         featured: true,
         features: [
           "Photo Boost for up to 8 properties",
           "Up to 40 photos per property",
           "Virtual Staging of 3 rooms",
-          "Extra Photo Boost: NOK 1,490",
+          "Extra Photo Boost: €139",
         ],
         cta: "Order the Agent Plan",
       },
@@ -203,15 +203,15 @@ export const en: SiteContent = {
         key: "managerPlan",
         title: "Manager Plan",
         audience: "For rental managers",
-        price: "NOK 4,900",
+        price: "€459",
         pricePeriod: "per month",
-        value: "NOK 7,560",
-        savings: "You save NOK 2,660 (approx. 35%) with full use",
+        value: "€716",
+        savings: "You save €257 (approx. 36%) with full use",
         features: [
           "Photo Boost for up to 4 units",
           "Up to 40 photos per unit",
           "Virtual Staging ordered separately",
-          "Extra Photo Boost: NOK 1,490",
+          "Extra Photo Boost: €139",
         ],
         cta: "Order the Manager Plan",
       },
@@ -271,11 +271,11 @@ export const en: SiteContent = {
     items: [
       {
         q: "How much does it cost?",
-        a: "Photo Boost costs NOK 1,890 for up to 40 photos. Virtual Staging costs NOK 1,190 per room. Sale Boost costs NOK 1,990 per room, max NOK 9,900 for the whole home. All prices include VAT.",
+        a: "Photo Boost costs €179 for up to 40 photos. Virtual Staging costs €109 per room. Sale Boost costs €189 per room, max €929 for the whole home. All prices include VAT.",
       },
       {
         q: "Is it worth it?",
-        a: "It depends on the property, but the price is low compared with what is at stake. Example: If you let for NOK 1,200 a night, Photo Boost has paid for itself after two nights. If you sell a NOK 4,000,000 home, Photo Boost is less than 0.05% of the price.",
+        a: "It depends on the property, but the price is low compared with what is at stake. Example: If you let for €110 a night, Photo Boost has paid for itself after two nights. If you sell a €375,000 home, Photo Boost is less than 0.05% of the price.",
       },
       {
         q: "How important are the photos in a listing?",
@@ -304,7 +304,7 @@ export const en: SiteContent = {
       },
       {
         q: "What do I get with a monthly plan?",
-        a: "The Agent Plan (NOK 9,900 per month) gives Photo Boost for up to 8 properties and Virtual Staging of 3 rooms. The Manager Plan (NOK 4,900 per month) gives Photo Boost for up to 4 units.",
+        a: "The Agent Plan (€929 per month) gives Photo Boost for up to 8 properties and Virtual Staging of 3 rooms. The Manager Plan (€459 per month) gives Photo Boost for up to 4 units.",
       },
       {
         q: "Does Sale Boost increase the value of a home?",
@@ -348,8 +348,8 @@ export const en: SiteContent = {
         { key: "photoBoost", label: "Photo Boost" },
         { key: "virtualStaging", label: "Virtual Staging" },
         { key: "saleBoost", label: "Sale Boost" },
-        { key: "brokerPlan", label: "Agent Plan – NOK 9,900 per month" },
-        { key: "managerPlan", label: "Manager Plan – NOK 4,900 per month" },
+        { key: "brokerPlan", label: "Agent Plan – €929 per month" },
+        { key: "managerPlan", label: "Manager Plan – €459 per month" },
         { key: "unsure", label: "I'm not sure" },
       ],
       submit: "Send order",
@@ -363,7 +363,7 @@ export const en: SiteContent = {
     photoBoost: {
       eyebrow: "Photo Boost",
       heading: "Photo Boost for FINN, Airbnb and Booking.com",
-      intro: "Up to 40 photos improved for NOK 1,890, delivered within 24 hours. Send the photos you have, including phone photos.",
+      intro: "Up to 40 photos improved for €179, delivered within 24 hours. Send the photos you have, including phone photos.",
       comparison: {
         beforeLabel: "Original photo",
         afterLabel: "After Photo Boost",
@@ -396,9 +396,9 @@ export const en: SiteContent = {
             {
               type: "list",
               items: [
-                "Short-term rental: If you let for NOK 1,200 a night, Photo Boost has paid for itself after two nights.",
-                "Long-term rental: At NOK 15,000 a month, one empty month costs almost eight times as much as Photo Boost.",
-                "Sale: For a NOK 4,000,000 home, Photo Boost is less than 0.05% of the price.",
+                "Short-term rental: If you let for €110 a night, Photo Boost has paid for itself after two nights.",
+                "Long-term rental: At €1,400 a month, one empty month costs almost eight times as much as Photo Boost.",
+                "Sale: For a €375,000 home, Photo Boost is less than 0.05% of the price.",
               ],
             },
           ],
@@ -427,7 +427,7 @@ export const en: SiteContent = {
         { text: "Got several properties?", label: "See monthly plans", href: "/en#avtaler" },
       ],
       priceHeading: "Price",
-      price: "NOK 1,890",
+      price: "€179",
       priceNote: "Up to 40 photos. Delivered within 24 hours.",
       sample: { text: "Not sure? Send one photo first.", label: "Get a free sample photo" },
       cta: "Order Photo Boost",
@@ -435,7 +435,7 @@ export const en: SiteContent = {
     virtualStaging: {
       eyebrow: "Virtual Staging",
       heading: "Virtual Staging for home sales and long-term rentals",
-      intro: "Show what an empty room could become, for NOK 1,190 per room. You choose the style, we furnish the room in the photo.",
+      intro: "Show what an empty room could become, for €109 per room. You choose the style, we furnish the room in the photo.",
       comparison: {
         beforeLabel: "Original photo",
         afterLabel: "Virtual Staging – illustration",
@@ -459,21 +459,21 @@ export const en: SiteContent = {
           blocks: [
             {
               type: "p",
-              text: "Example: A living room and two bedrooms in a three-room flat cost NOK 3,570 digitally. With two Norwegian stylists, physical staging of a three-room flat starts at NOK 16,900 and NOK 23,500.",
+              text: "Example: A living room and two bedrooms in a three-room flat cost €327 digitally. With two Norwegian stylists, physical staging of a three-room flat starts at approx. €1,580 and €2,200.",
             },
             {
               type: "table",
               caption: "Digital furnishing at Eiendomly compared with listed starting prices for physical full staging",
               head: ["Flat", "Eiendomly", "Bolig Interiør", "Main Boligstyling", "You save"],
               rows: [
-                ["2 rooms", "NOK 2,380", "From NOK 12,900", "From NOK 17,500", "NOK 10,520–15,120"],
-                ["3 rooms", "NOK 3,570", "From NOK 16,900", "From NOK 23,500", "NOK 13,330–19,930"],
-                ["4 rooms", "NOK 4,760", "From NOK 18,900", "From NOK 27,800", "NOK 14,140–23,040"],
+                ["2 rooms", "€218", "From approx. €1,210", "From approx. €1,640", "€992–1,422"],
+                ["3 rooms", "€327", "From approx. €1,580", "From approx. €2,200", "€1,253–1,873"],
+                ["4 rooms", "€436", "From approx. €1,770", "From approx. €2,600", "€1,334–2,164"],
               ],
             },
             {
               type: "note",
-              text: "The Eiendomly price covers the living room and all bedrooms. Physical staging includes transport and furniture hire. All prices include VAT. Price lists checked on 19 November 2026: [Bolig Interiør](https://www.bolig-interior.no/priser) · [Main Boligstyling](https://www.mainboligstyling.no/priser-boligstyling/)",
+              text: "The Eiendomly price covers the living room and all bedrooms. Physical staging includes transport and furniture hire. Stylist prices include VAT and are converted from NOK at approx. 10.7 NOK/EUR. Price lists checked on 19 November 2026: [Bolig Interiør](https://www.bolig-interior.no/priser) · [Main Boligstyling](https://www.mainboligstyling.no/priser-boligstyling/)",
             },
           ],
         },
@@ -504,7 +504,7 @@ export const en: SiteContent = {
       ],
       links: [],
       priceHeading: "Price",
-      price: "NOK 1,190",
+      price: "€109",
       priceNote: "Per room. We confirm the delivery time once we have seen the photos.",
       cta: "Order Virtual Staging",
     },
@@ -512,7 +512,7 @@ export const en: SiteContent = {
       eyebrow: "Sale Boost",
       heading: "Sale Boost – illustrations and a renovation plan before selling",
       intro:
-        "See what paint, new kitchen fronts or a new floor could do before a sale. You choose the rooms and get a before/after illustration and a shopping list with prices. NOK 1,990 per room.",
+        "See what paint, new kitchen fronts or a new floor could do before a sale. You choose the rooms and get a before/after illustration and a shopping list with prices. €189 per room.",
       sections: [
         {
           heading: "Who is it for?",
@@ -528,7 +528,7 @@ export const en: SiteContent = {
           blocks: [
             {
               type: "p",
-              text: "Example: A kitchen and one bathroom cost NOK 3,980. On a NOK 3,000,000 home, that is 0.13% of the price. The shopping list shows which improvements are worth making before a sale, and what they cost.",
+              text: "Example: A kitchen and one bathroom cost €378. On a €280,000 home, that is 0.13% of the price. The shopping list shows which improvements are worth making before a sale, and what they cost.",
             },
             {
               type: "case",
@@ -546,7 +546,7 @@ export const en: SiteContent = {
           blocks: [
             {
               type: "p",
-              text: "NOK 1,990 per room. You choose the rooms, for example kitchen, bathroom and living room. The whole home costs at most NOK 9,900, however many rooms it has.",
+              text: "€189 per room. You choose the rooms, for example kitchen, bathroom and living room. The whole home costs at most €929, however many rooms it has.",
             },
             {
               type: "list",
@@ -554,7 +554,7 @@ export const en: SiteContent = {
                 "A before/after illustration, labelled “Illustration – not carried out”.",
                 "A shopping list with products, prices and links.",
                 "A cost estimate, and what you can do yourself and what needs a professional.",
-                "Improvements within the budget you choose, for example at most NOK 25,000 for a bathroom.",
+                "Improvements within the budget you choose, for example at most €2,300 for a bathroom.",
               ],
             },
             {
@@ -569,8 +569,8 @@ export const en: SiteContent = {
         { text: "Would you rather furnish an empty room?", label: "See Virtual Staging", href: "/en/virtual-staging" },
       ],
       priceHeading: "Price",
-      price: "NOK 1,990",
-      priceNote: "Per room. Max NOK 9,900 for the whole home.",
+      price: "€189",
+      priceNote: "Per room. Max €929 for the whole home.",
       cta: "Order Sale Boost",
     },
   },
@@ -653,7 +653,7 @@ export const en: SiteContent = {
         },
         {
           heading: "Monthly plans",
-          body: "The Agent Plan and Manager Plan have a 3-month commitment, followed by 1 month's notice. Plans are invoiced at the start of each month. Jobs not used during the month don't carry over. Extra Photo Boosts beyond the plan cost NOK 1,490.",
+          body: "The Agent Plan and Manager Plan have a 3-month commitment, followed by 1 month's notice. Plans are invoiced at the start of each month. Jobs not used during the month don't carry over. Extra Photo Boosts beyond the plan cost €139.",
         },
         { heading: "Payment", body: "You receive an invoice by email after delivery, due within 14 days." },
         { heading: "If you're not happy", body: "If you're not happy with the delivery, you get one free revision where we adjust the photos to your wishes. If you're still not happy after the revision, you get 50% of the price back. The rest covers the work already done. Let us know within 7 days of delivery." },

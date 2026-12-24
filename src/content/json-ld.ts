@@ -38,14 +38,14 @@ export function homeJsonLd(locale: Locale) {
         inLanguage,
         makesOffer: content.services.items.map((s) => ({
           "@type": "Offer",
-          priceCurrency: "NOK",
+          priceCurrency: locale === "en" ? "EUR" : "NOK",
           price: priceNumber(s.price),
           url: `${SITE_URL}${pageHref(locale, s.key)}`,
           itemOffered: { "@type": "Service", name: s.title, description: s.description },
         })).concat(
           content.plans.items.map((plan) => ({
             "@type": "Offer",
-            priceCurrency: "NOK",
+            priceCurrency: locale === "en" ? "EUR" : "NOK",
             price: priceNumber(plan.price),
             url: `${SITE_URL}${pageHref(locale, "order")}?service=${plan.key}`,
             itemOffered: { "@type": "Service", name: plan.title, description: plan.features.join(". ") },
