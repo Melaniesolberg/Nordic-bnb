@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/utils";
 import { pageHref, type Locale, type PageKey } from "@/i18n/config";
+import { media } from "./media";
 
 /** Per-page, per-language metadata with hreflang alternates to the other language. */
 export function pageMetadata(
@@ -23,6 +24,8 @@ export function pageMetadata(
       siteName: "Eiendomly",
       locale: locale === "no" ? "nb_NO" : "en_US",
       type: "website",
+      images: [{ url: media.shareImage, width: 1200, height: 630, alt: "Eiendomly" }],
     },
+    twitter: { card: "summary_large_image", title, description, images: [media.shareImage] },
   };
 }
