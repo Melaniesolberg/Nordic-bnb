@@ -293,6 +293,12 @@ test("form submissions: sample vs order, consent, segment, spam", () => {
   assert.equal(order?.service, "photo_boost");
   assert.equal(order?.marketingConsent, false);
   assert.equal(parseSubmission({ id: "n3", data: { service: "Jeg er usikker" } })?.kind, "question");
+  // Spanish form labels map to the same services and segments.
+  const es = parseSubmission({ id: "n5", data: { service: "Foto de prueba gratis (1 foto)", customer_type: "Anfitrión de Airbnb", language: "es" } });
+  assert.equal(es?.kind, "sample");
+  assert.equal(es?.segment, "airbnb_manager");
+  assert.equal(parseSubmission({ id: "n6", data: { service: "Plan Agente – 929\u00a0€ al mes", customer_type: "Agente inmobiliario" } })?.service, "broker_plan");
+  assert.equal(parseSubmission({ id: "n7", data: { service: "No lo tengo claro" } })?.kind, "question");
   assert.equal(parseSubmission({ id: "n4", data: { "bot-field": "spam" } }), null);
   assert.equal(parseSubmission({ data: {} }), null);
   assert.equal(channelFromUtm("facebook", "paid"), "meta_ads");

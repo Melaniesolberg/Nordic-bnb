@@ -3,7 +3,9 @@ import { SITE_URL } from "@/lib/utils";
 import { pageHref, type Locale, type PageKey } from "@/i18n/config";
 import { media } from "./media";
 
-/** Per-page, per-language metadata with hreflang alternates to the other language. */
+const OG_LOCALE: Record<Locale, string> = { no: "nb_NO", en: "en_US", es: "es_ES" };
+
+/** Per-page, per-language metadata with hreflang alternates to the other languages. */
 export function pageMetadata(
   locale: Locale,
   key: PageKey,
@@ -15,14 +17,19 @@ export function pageMetadata(
     description,
     alternates: {
       canonical,
-      languages: { nb: pageHref("no", key), en: pageHref("en", key), "x-default": pageHref("no", key) },
+      languages: {
+        nb: pageHref("no", key),
+        en: pageHref("en", key),
+        es: pageHref("es", key),
+        "x-default": pageHref("no", key),
+      },
     },
     openGraph: {
       title,
       description,
       url: `${SITE_URL}${canonical}`,
       siteName: "Eiendomly",
-      locale: locale === "no" ? "nb_NO" : "en_US",
+      locale: OG_LOCALE[locale],
       type: "website",
       images: [{ url: media.shareImage, width: 1200, height: 630, alt: "Eiendomly" }],
     },

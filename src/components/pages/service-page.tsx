@@ -183,7 +183,7 @@ export default function ServicePage({ locale, service }: { locale: Locale; servi
 
             {page.links.length > 0 && (
               <Reveal>
-                <nav aria-label={locale === "no" ? "Relaterte sider" : "Related pages"} className="mt-16 border-t border-charcoal/10 pt-8">
+                <nav aria-label={{ no: "Relaterte sider", en: "Related pages", es: "Páginas relacionadas" }[locale]} className="mt-16 border-t border-charcoal/10 pt-8">
                   <ul className="space-y-3">
                     {page.links.map((link) => (
                       <li key={link.href} className="text-base text-charcoal/75">

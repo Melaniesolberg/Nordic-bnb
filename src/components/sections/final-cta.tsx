@@ -207,7 +207,7 @@ export default function FinalCta({
                       <span>
                         {f.withdrawal}{" "}
                         <a href={pageHref(locale, "terms")} className="underline underline-offset-2 hover:text-ivory">
-                          {locale === "no" ? "Se vilkår" : "See terms"}
+                          {{ no: "Se vilkår", en: "See terms", es: "Ver condiciones" }[locale]}
                         </a>
                       </span>
                     </label>

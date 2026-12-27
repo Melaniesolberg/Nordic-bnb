@@ -31,7 +31,7 @@ function Countdown({ seconds, unit, locale }: { seconds: number; unit: string; l
     return () => cancelAnimationFrame(raf);
   }, [inView, prefersReduced, seconds]);
 
-  const fmt = new Intl.NumberFormat(locale === "no" ? "nb-NO" : "en-GB", {
+  const fmt = new Intl.NumberFormat({ no: "nb-NO", en: "en-GB", es: "es-ES" }[locale], {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   });

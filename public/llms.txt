@@ -2,6 +2,7 @@
 
 > Bildeløft, digital boligstyling og Salgsløftet for boliger, hytter og hoteller i Norge.
 > Photo Boost, Virtual Staging and Sale Boost for homes, cabins and hotels in Norway.
+> Mejora de fotos, home staging virtual e impulso de venta para viviendas, cabañas y hoteles en Noruega.
 
 ## Norsk
 
@@ -30,12 +31,31 @@ website. If you are selling a home, we can also furnish empty rooms digitally an
 could look like. For Airbnb hosts, private landlords, home sellers, estate agents, hotels and cabin owners.
 
 Services and prices (prices include VAT; estate agents are invoiced excluding VAT):
-- Photo Boost – up to 40 photos improved, we pick the best photo for the cover, three listing title suggestions, delivered within 24 hours: NOK 1,890. https://eiendomly.no/en/photo-boost
-- Virtual Staging – one room furnished digitally in the style you choose, labelled as an illustration, with the original photo alongside: NOK 1,190 per room. For sales and long-term rentals. https://eiendomly.no/en/virtual-staging
-- Sale Boost – before/after illustrations labelled "Illustration – not carried out" and a shopping list with products, prices and cost estimates: NOK 1,990 per room, max NOK 9,900 for the whole home. https://eiendomly.no/en/sale-boost
-- Agent Plan – Photo Boost for up to 8 properties and Virtual Staging of 3 rooms per month: NOK 9,900 per month. 3-month minimum term, then 1 month's notice.
-- Manager Plan – Photo Boost for up to 4 units per month: NOK 4,900 per month. 3-month minimum term, then 1 month's notice.
+- Photo Boost – up to 40 photos improved, we pick the best photo for the cover, three listing title suggestions, delivered within 24 hours: €179. https://eiendomly.no/en/photo-boost
+- Virtual Staging – one room furnished digitally in the style you choose, labelled as an illustration, with the original photo alongside: €109 per room. For sales and long-term rentals. https://eiendomly.no/en/virtual-staging
+- Sale Boost – before/after illustrations labelled "Illustration – not carried out" and a shopping list with products, prices and cost estimates: €189 per room, max €929 for the whole home. https://eiendomly.no/en/sale-boost
+- Agent Plan – Photo Boost for up to 8 properties and Virtual Staging of 3 rooms per month: €929 per month. 3-month minimum term, then 1 month's notice.
+- Manager Plan – Photo Boost for up to 4 units per month: €459 per month. 3-month minimum term, then 1 month's notice.
 
 Free sample photo: send one photo and get it improved free within 24 hours on weekdays (one photo per customer): https://eiendomly.no/en/order?service=freeSample
 Order: https://eiendomly.no/en/order
 Contact: kontakt@eiendomly.no
+
+## Español
+
+Eiendomly mejora las fotos que ya tienes de tu vivienda o cabaña para que estén listas para FINN, Airbnb y
+Booking.com. Para hoteles, dejamos listas fotos de habitaciones, zonas comunes y exteriores para la web del propio
+hotel. Si vendes una vivienda, también podemos amueblar estancias vacías digitalmente y mostrar cómo podrían quedar
+unas mejoras sencillas. Para anfitriones de Airbnb, propietarios particulares, vendedores de vivienda, agentes
+inmobiliarios, hoteles y propietarios de cabañas.
+
+Servicios y precios (los precios incluyen IVA; a las agencias inmobiliarias se les factura sin IVA):
+- Mejora de fotos – hasta 40 fotos mejoradas, elegimos la mejor foto para la portada, tres propuestas de título para el anuncio, entrega en 24 horas: 179 €. https://eiendomly.no/es/mejora-de-fotos
+- Home staging virtual – una estancia amueblada digitalmente en el estilo que elijas, etiquetada como ilustración, con la foto original al lado: 109 € por estancia. Para venta y alquiler de larga duración. https://eiendomly.no/es/home-staging-virtual
+- Impulso de venta – ilustraciones de antes y después etiquetadas como «Ilustración – no realizado» y una lista de la compra con productos, precios y presupuesto estimado: 189 € por estancia, máx. 929 € por toda la vivienda. https://eiendomly.no/es/impulso-de-venta
+- Plan Agente – mejora de fotos para hasta 8 propiedades y home staging virtual de 3 estancias al mes: 929 € al mes. Permanencia mínima de 3 meses y después 1 mes de preaviso.
+- Plan Gestor – mejora de fotos para hasta 4 unidades al mes: 459 € al mes. Permanencia mínima de 3 meses y después 1 mes de preaviso.
+
+Foto de prueba gratis: envía una foto y recíbela mejorada gratis en 24 horas en días laborables (una foto por cliente): https://eiendomly.no/es/pedido?service=freeSample
+Pedido: https://eiendomly.no/es/pedido
+Contacto: kontakt@eiendomly.no

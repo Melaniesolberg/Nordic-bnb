@@ -21,7 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: key === "home" ? ("weekly" as const) : ("monthly" as const),
       priority: (PRIORITY[key] ?? 0.4) * (locale === "no" ? 1 : 0.9),
       alternates: {
-        languages: { nb: `${SITE_URL}${pageHref("no", key)}`, en: `${SITE_URL}${pageHref("en", key)}` },
+        languages: {
+          nb: `${SITE_URL}${pageHref("no", key)}`,
+          en: `${SITE_URL}${pageHref("en", key)}`,
+          es: `${SITE_URL}${pageHref("es", key)}`,
+        },
       },
     })),
   );

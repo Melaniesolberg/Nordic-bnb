@@ -51,10 +51,10 @@ const SERVICE_FROM_KEY: Record<Exclude<FormServiceKey, "freeSample" | "unsure">,
   managerPlan: "manager_plan",
 };
 
-/** Form labels (Norwegian and English) back to the service key. */
+/** Form labels (Norwegian, English and Spanish) back to the service key. */
 function serviceKeyFromLabel(label: string): FormServiceKey | null {
   const clean = label.trim().toLowerCase();
-  for (const locale of ["no", "en"] as const) {
+  for (const locale of ["no", "en", "es"] as const) {
     for (const o of getContent(locale).finalCta.form.serviceOptions) {
       if (o.label.trim().toLowerCase() === clean || o.key.toLowerCase() === clean) return o.key as FormServiceKey;
     }
@@ -73,6 +73,10 @@ const SEGMENT_FROM_TYPE: Record<string, Segment> = {
   hotel: "hotel",
   "privat utleier": "professional_landlord",
   "private landlord": "professional_landlord",
+  "agente inmobiliario": "real_estate_agent",
+  "anfitrión de airbnb": "airbnb_manager",
+  "gestor de alquileres": "airbnb_manager",
+  "propietario particular": "professional_landlord",
 };
 
 export function channelFromUtm(source: string | null, medium: string | null): Channel {
