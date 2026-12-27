@@ -4,16 +4,16 @@ export const en: SiteContent = {
   meta: {
     title: "Property photos, virtual staging and sale boost | Eiendomly",
     description:
-      "Better photos of homes, cabins and hotels for FINN, Airbnb, Booking.com and your own website. Photo Boost from €179, delivered within 24 hours.",
+      "Better photos of homes, cabins and hotels for Idealista, Airbnb, Booking.com and your own website. Photo Boost from €179, delivered within 24 hours.",
   },
   seo: {
     home: {
       title: "Property photos, virtual staging and sale boost | Eiendomly",
       description:
-        "Better photos of homes, cabins and hotels for FINN, Airbnb, Booking.com and your own website. Photo Boost from €179, delivered within 24 hours.",
+        "Better photos of homes, cabins and hotels for Idealista, Airbnb, Booking.com and your own website. Photo Boost from €179, delivered within 24 hours.",
     },
     photoBoost: {
-      title: "Photo Boost for FINN and Airbnb – €179 | Eiendomly",
+      title: "Photo Boost for Idealista and Airbnb – €179 | Eiendomly",
       description:
         "Up to 40 property photos improved for €179, delivered within 24 hours. Three listing title suggestions included. Phone photos are fine.",
     },
@@ -56,7 +56,7 @@ export const en: SiteContent = {
     eyebrow: "Photo Boost · Virtual Staging · Sale Boost",
     headlineLines: ["Better property photos", "for sales and rentals"],
     subline:
-      "Send us the photos you have. We get them ready for FINN, Airbnb, Booking.com or the hotel's own website – within 24 hours, from €179. Not sure? Try one photo for free first.",
+      "Send us the photos you have. We get them ready for Idealista, Airbnb, Booking.com or the hotel's own website – within 24 hours, from €179. Not sure? Try one photo for free first.",
     // The free sample is the main call to action: no risk for a first-time customer.
     ctaPrimary: "Get a free sample photo",
     ctaSecondary: "Order Photo Boost",
@@ -116,7 +116,7 @@ export const en: SiteContent = {
       { title: "We do the work", description: "We improve the photos and check each one before delivery." },
       { title: "Use them", description: "You get your photos via a link, ready to publish." },
     ],
-    channels: ["FINN", "Airbnb", "Booking.com"],
+    channels: ["Idealista", "Airbnb", "Booking.com"],
   },
   cases: {
     eyebrow: "Examples",
@@ -297,7 +297,7 @@ export const en: SiteContent = {
       },
       {
         q: "How important are the photos in a listing?",
-        a: "In FINN's 2025 property survey, 58% of respondents chose the photos as one of the three most important parts of a property listing. Nothing ranked higher. [See the survey (Norwegian)](https://www.finn.no/bedriftskunde/aktuelt/finn-eiendom/eiendomsundersokelsen-2025)",
+        a: "In the 2025 property survey by FINN, Norway's largest property portal, 58% of respondents chose the photos as one of the three most important parts of a property listing. Nothing ranked higher. [See the survey (Norwegian)](https://www.finn.no/bedriftskunde/aktuelt/finn-eiendom/eiendomsundersokelsen-2025)",
       },
       {
         q: "Can I try it for free first?",
@@ -387,7 +387,7 @@ export const en: SiteContent = {
   servicePages: {
     photoBoost: {
       eyebrow: "Photo Boost",
-      heading: "Photo Boost for FINN, Airbnb and Booking.com",
+      heading: "Photo Boost for Idealista, Airbnb and Booking.com",
       intro: "Up to 40 photos improved for €179, delivered within 24 hours. Send the photos you have, including phone photos.",
       comparison: {
         beforeLabel: "Original photo",
