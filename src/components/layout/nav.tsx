@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Logo from "@/components/ui/logo";
 import Magnetic from "@/components/ui/magnetic-button";
 import LanguageSwitcher from "@/components/ui/language-switcher";
+import LanguageHint from "@/components/layout/language-hint";
 import { locales, localeFlags, pageHref, type Locale, type PageKey } from "@/i18n/config";
 import type { NavContent } from "@/content/types";
 
@@ -42,6 +43,7 @@ export default function Nav({
         dark ? "bg-ivory/90 backdrop-blur-md border-b border-charcoal/10" : "bg-transparent"
       }`}
     >
+      <LanguageHint locale={locale} pageKey={pageKey} />
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
         <Link href={pageHref(locale, "home")} className="z-10" onClick={() => setOpen(false)}>
           <Logo tone={dark ? "dark" : "light"} />
