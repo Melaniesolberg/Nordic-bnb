@@ -14,6 +14,7 @@ const HERO_IMAGES: Record<ServiceKey, string> = {
   photoBoost: media.livingAfter,
   virtualStaging: media.stagedLiving,
   saleBoost: media.kitchenRefresh,
+  photography: media.houseDusk,
 };
 
 const COMPARISON_IMAGES: Partial<Record<ServiceKey, { before: string; after: string }>> = {
@@ -221,11 +222,13 @@ export default function ServicePage({ locale, service }: { locale: Locale; servi
                       ))}
                     </div>
                   )}
-                  <p className="mt-6 text-xs leading-relaxed text-ivory/50">{content.services.termsNote}</p>
+                  {!page.quote && <p className="mt-6 text-xs leading-relaxed text-ivory/50">{content.services.termsNote}</p>}
                   <div className="mt-8">
                     <OrderButton href={orderHref} label={page.cta} />
                   </div>
-                  <p className="mt-5 text-sm font-medium leading-relaxed text-ivory/85">{content.finalCta.form.trustNote}</p>
+                  {!page.quote && (
+                    <p className="mt-5 text-sm font-medium leading-relaxed text-ivory/85">{content.finalCta.form.trustNote}</p>
+                  )}
                   {page.sample && (
                     <p className="mt-3 text-sm leading-relaxed text-ivory/70">
                       {page.sample.text}{" "}

@@ -31,6 +31,11 @@ export const es: SiteContent = {
       description:
         "Descubre qué pueden aportar unas mejoras sencillas antes de vender. Ilustración de antes y después y lista de la compra con precios, 189 € por estancia.",
     },
+    photography: {
+      title: "Fotografía inmobiliaria y visitas virtuales 360° en la Costa del Sol | Eiendomly",
+      description:
+        "Fotos inmobiliarias y visitas virtuales 360° interactivas para agencias y propietarios, para venta y alquiler. Costa del Sol, de Málaga a Marbella, y el sur de Noruega.",
+    },
     order: {
       title: "Pide la mejora de fotos o el home staging virtual | Eiendomly",
       description:
@@ -39,11 +44,12 @@ export const es: SiteContent = {
   },
   nav: {
     links: [
-      { label: "Cómo funciona", href: "/es#system" },
+      { label: "Cómo funciona", href: "/es#system", wideOnly: true },
       { label: "Servicios", href: "/es#services" },
+      { label: "Fotografía", href: "/es/fotografia-inmobiliaria" },
       { label: "Planes", href: "/es#avtaler" },
       { label: "A quién ayudamos", href: "/es#areas" },
-      { label: "Sobre mí", href: "/es#about" },
+      { label: "Sobre mí", href: "/es#about", wideOnly: true },
       { label: "Preguntas", href: "/es#faq" },
     ],
     cta: "Pedir mejora de fotos",
@@ -224,6 +230,18 @@ export const es: SiteContent = {
     terms: ["Permanencia mínima de 3 meses y después 1 mes de preaviso", "Se factura a principios de mes", "Los trabajos no usados caducan a final de mes"],
     note: "El impulso de venta se pide aparte.",
   },
+  photographyTeaser: {
+    eyebrow: "Fotografía en la vivienda",
+    heading: "Fotografía inmobiliaria y visitas virtuales 360°",
+    body: "¿Necesitas fotos nuevas? Fotografío la vivienda y creo una visita virtual 360° interactiva, para que los interesados se hagan una idea clara antes de la visita. Para agencias inmobiliarias y propietarios particulares, para venta y alquiler.",
+    regions: [
+      { name: "Costa del Sol", detail: "De Málaga a Marbella." },
+      { name: "Vestfold y Grenland, Noruega", detail: "De Tønsberg a Langesund, incluidos Sandefjord, Larvik, Skien y Porsgrunn." },
+    ],
+    note: "Precio a consultar. Escríbenos para pedir un presupuesto sin compromiso y fechas disponibles.",
+    cta: "Pedir presupuesto",
+    link: "Más sobre la fotografía inmobiliaria",
+  },
   audiences: {
     eyebrow: "A quién ayudamos",
     heading: "Para viviendas, cabañas y hoteles",
@@ -322,6 +340,10 @@ export const es: SiteContent = {
         q: "¿Cuándo pago?",
         a: "Recibes una factura por correo después de la entrega. Los planes mensuales se facturan a principios de mes.",
       },
+      {
+        q: "¿Podéis venir a hacer las fotos?",
+        a: "Sí, en dos zonas: la Costa del Sol (de Málaga a Marbella) y Vestfold y Grenland, en Noruega (de Tønsberg a Langesund). Allí ofrecemos fotografía inmobiliaria y visitas virtuales 360° interactivas con cita previa. El precio depende del tamaño y la ubicación de la vivienda y de los servicios que necesites. [Pide un presupuesto sin compromiso](/es/pedido?service=photography)",
+      },
     ],
   },
   finalCta: {
@@ -343,6 +365,8 @@ export const es: SiteContent = {
           "Obtengo un 10 % de descuento y acepto que Eiendomly use las fotos de antes y después en su propio marketing, sin la dirección ni datos personales.",
         withdrawal:
           "Pido que el trabajo empiece de inmediato y entiendo que el derecho de desistimiento de 14 días termina cuando se entregan las fotos. Si desisto antes de la entrega, pago el trabajo ya realizado.",
+        photographyMessage: "Sobre la vivienda: dirección o zona, tamaño y fecha preferida",
+        photographyHelp: "Cuéntanos brevemente qué necesitas: fotos, visita virtual 360° o ambas. Recibirás un presupuesto sin compromiso.",
       },
       privateCustomerTypes: ["Propietario particular", "Anfitrión de Airbnb", "Vendedor de vivienda", "Propietario de cabaña"],
       selectPlaceholder: "Elige …",
@@ -360,6 +384,7 @@ export const es: SiteContent = {
         { key: "photoBoost", label: "Mejora de fotos" },
         { key: "virtualStaging", label: "Home staging virtual" },
         { key: "saleBoost", label: "Impulso de venta" },
+        { key: "photography", label: "Fotografía inmobiliaria y visita 360° (pedir presupuesto)" },
         { key: "brokerPlan", label: "Plan Agente – 929 € al mes" },
         { key: "managerPlan", label: "Plan Gestor – 459 € al mes" },
         { key: "unsure", label: "No lo tengo claro" },
@@ -585,6 +610,61 @@ export const es: SiteContent = {
       priceNote: "Por estancia. Máx. 929 € por toda la vivienda.",
       cta: "Pedir impulso de venta",
     },
+    photography: {
+      eyebrow: "Fotografía inmobiliaria y visitas 360°",
+      heading: "Fotografía inmobiliaria y visitas virtuales 360°",
+      intro:
+        "Ofrece a los interesados una idea clara de la vivienda antes de que vengan a verla. Ofrezco fotografía inmobiliaria y visitas virtuales 360° interactivas para agencias inmobiliarias y propietarios particulares, para venta y alquiler.",
+      sections: [
+        {
+          heading: "Qué recibes",
+          blocks: [
+            {
+              type: "list",
+              items: [
+                "Fotos de la vivienda hechas en persona, de las estancias y la zona exterior.",
+                "Una visita virtual 360° interactiva para recorrer la vivienda desde la propia pantalla.",
+                "Fotos y visita que puedes usar en tu anuncio de venta o alquiler y en tu propia web.",
+              ],
+            },
+            { type: "cta" },
+          ],
+        },
+        {
+          heading: "Zonas",
+          blocks: [
+            {
+              type: "list",
+              items: [
+                "Costa del Sol – de Málaga a Marbella.",
+                "Vestfold y Grenland, Noruega – de Tønsberg a Langesund, incluidos Sandefjord, Larvik, Skien y Porsgrunn.",
+              ],
+            },
+            { type: "p", text: "La fotografía se ofrece con cita previa en ambas zonas. Escríbenos para pedir un presupuesto y fechas disponibles." },
+          ],
+        },
+        {
+          heading: "Precio y reserva",
+          blocks: [
+            {
+              type: "p",
+              text: "El precio depende del tamaño y la ubicación de la vivienda y de los servicios que necesites. Escríbenos para pedir un presupuesto sin compromiso.",
+            },
+            { type: "p", text: "Para agencias inmobiliarias y propietarios con varias viviendas, ofrezco acuerdos de colaboración." },
+            { type: "cta" },
+          ],
+        },
+      ],
+      links: [
+        { text: "¿Ya tienes fotos?", label: "Ver mejora de fotos", href: "/es/mejora-de-fotos" },
+        { text: "¿Estancias vacías?", label: "Ver home staging virtual", href: "/es/home-staging-virtual" },
+      ],
+      priceHeading: "Precio",
+      price: "A consultar",
+      priceNote: "Depende del tamaño y la ubicación de la vivienda y de los servicios que necesites. Acuerdos de colaboración para agencias y propietarios con varias viviendas.",
+      quote: true,
+      cta: "Pedir presupuesto",
+    },
   },
   orderPage: {
     eyebrow: "Pedido",
@@ -669,6 +749,10 @@ export const es: SiteContent = {
         },
         { heading: "Pago", body: "Recibes una factura por correo después de la entrega, con vencimiento a 14 días." },
         { heading: "Si no quedas satisfecho", body: "Si no quedas satisfecho con la entrega, tienes una revisión gratis en la que ajustamos las fotos a tu gusto. Si después de la revisión sigues sin estar satisfecho, te devolvemos el 50 % del precio. El resto cubre el trabajo ya realizado. Avísanos en los 7 días siguientes a la entrega." },
+        {
+          heading: "Fotografía inmobiliaria y visitas 360°",
+          body: "El precio, la fecha, la entrega y una posible cancelación se acuerdan en el presupuesto que recibes antes del trabajo. El presupuesto se aplica junto con estas condiciones.",
+        },
         { heading: "Ley aplicable", body: "Estas condiciones se rigen por la ley noruega." },
       ],
     },

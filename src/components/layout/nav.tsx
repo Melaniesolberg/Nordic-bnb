@@ -49,12 +49,12 @@ export default function Nav({
           <Logo tone={dark ? "dark" : "light"} />
         </Link>
 
-        <nav className="hidden items-center gap-9 xl:flex">
+        <nav className="hidden items-center gap-6 xl:flex 2xl:gap-9">
           {nav.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={`eyebrow transition-colors hover:text-coral ${
+              className={`eyebrow whitespace-nowrap transition-colors hover:text-coral ${link.wideOnly ? "hidden 2xl:inline" : ""} ${
                 dark ? "text-charcoal/70" : "text-ivory/75"
               }`}
             >
@@ -63,7 +63,7 @@ export default function Nav({
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 xl:flex">
+        <div className="hidden shrink-0 items-center gap-4 xl:flex">
           <LanguageSwitcher locale={locale} dark={dark} label={nav.selectLanguage} pageKey={pageKey} />
           <Magnetic>
             <Link

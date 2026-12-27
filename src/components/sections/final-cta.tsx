@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import Reveal from "@/components/ui/reveal";
@@ -21,7 +21,7 @@ const labelClasses = "eyebrow mb-2 block text-ivory/55";
  * fills the hidden UTM fields. Writes to the DOM directly so the form stays
  * plain HTML and needs no extra React state.
  */
-function FormHydrate() {
+function FormHydrate({ onReady }: { onReady: (form: HTMLFormElement) => void }) {
   const searchParams = useSearchParams();
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -37,7 +37,8 @@ function FormHydrate() {
       const field = form.querySelector<HTMLInputElement>(`input[name="${key}"]`);
       if (field) field.value = searchParams.get(key) ?? "";
     }
-  }, [searchParams]);
+    onReady(form);
+  }, [searchParams, onReady]);
 
   return <span ref={ref} hidden />;
 }
@@ -58,15 +59,19 @@ export default function FinalCta({
   // Private customers ordering a one-off service must accept that work starts
   // right away and the right of withdrawal ends on delivery (angrerettloven § 22 a).
   const [askWithdrawal, setAskWithdrawal] = useState(false);
-  function updateWithdrawal(form: HTMLFormElement) {
+  // A photo shoot is a request for a quote: no photos to link to yet, nothing
+  // bought, so the form asks about the property instead.
+  const [photography, setPhotography] = useState(false);
+  const updateForm = useCallback((form: HTMLFormElement) => {
     const type = (form.elements.namedItem("customer_type") as HTMLSelectElement | null)?.value ?? "";
     const serviceSelect = form.elements.namedItem("service") as HTMLSelectElement | null;
     const serviceKey = serviceSelect?.selectedOptions[0]?.dataset.key ?? "";
     const isPrivate = finalCta.form.privateCustomerTypes.includes(type);
     const isPlan = serviceKey === "brokerPlan" || serviceKey === "managerPlan";
     // A free sample is not a purchase, so there is no right of withdrawal to waive.
-    setAskWithdrawal(isPrivate && !isPlan && serviceKey !== "freeSample");
-  }
+    setAskWithdrawal(isPrivate && !isPlan && serviceKey !== "freeSample" && serviceKey !== "photography");
+    setPhotography(serviceKey === "photography");
+  }, [finalCta.form.privateCustomerTypes]);
   const f = finalCta.form.fields;
   const Heading = headingAs;
 
@@ -77,8 +82,9 @@ export default function FinalCta({
     const form = e.currentTarget;
     const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
     const serviceKey = (form.elements.namedItem("service") as HTMLSelectElement | null)?.selectedOptions[0]?.dataset.key;
-    // Separate thank-you URLs let Google Ads count free samples and orders as two conversions.
-    const type = serviceKey === "freeSample" ? "sample" : "order";
+    // Separate thank-you URLs let Google Ads count free samples, orders and
+    // quote requests (photo shoots) as different conversions.
+    const type = serviceKey === "freeSample" ? "sample" : serviceKey === "photography" ? "quote" : "order";
     setStatus("submitting");
     try {
       const res = await fetch("/__forms.html", {
@@ -136,7 +142,7 @@ export default function FinalCta({
                   data-netlify="true"
                   data-netlify-honeypot="bot-field"
                   onSubmit={handleSubmit}
-                  onChange={(e) => updateWithdrawal(e.currentTarget)}
+                  onChange={(e) => updateForm(e.currentTarget)}
                   className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2"
                 >
                   <input type="hidden" name="form-name" value={FORM_NAME} />
@@ -150,7 +156,7 @@ export default function FinalCta({
                     </label>
                   </p>
                   <Suspense fallback={null}>
-                    <FormHydrate />
+                    <FormHydrate onReady={updateForm} />
                   </Suspense>
 
                   <div>
@@ -179,28 +185,42 @@ export default function FinalCta({
                       ))}
                     </select>
                   </div>
+                  {!photography && (
+                    <div className="sm:col-span-2">
+                      <label className={labelClasses} htmlFor="photos_link">{f.photosLink}</label>
+                      <input
+                        id="photos_link"
+                        name="photos_link"
+                        type="url"
+                        required
+                        placeholder="https://"
+                        aria-describedby="photos_link_help"
+                        className={inputClasses}
+                      />
+                      <p id="photos_link_help" className="mt-2 text-xs leading-relaxed text-ivory/50">{f.photosLinkHelp}</p>
+                    </div>
+                  )}
                   <div className="sm:col-span-2">
-                    <label className={labelClasses} htmlFor="photos_link">{f.photosLink}</label>
-                    <input
-                      id="photos_link"
-                      name="photos_link"
-                      type="url"
-                      required
-                      placeholder="https://"
-                      aria-describedby="photos_link_help"
-                      className={inputClasses}
+                    <label className={labelClasses} htmlFor="message">{photography ? f.photographyMessage : f.message}</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={photography ? 4 : 3}
+                      required={photography}
+                      aria-describedby={photography ? "message_help" : undefined}
+                      className={`${inputClasses} resize-none`}
                     />
-                    <p id="photos_link_help" className="mt-2 text-xs leading-relaxed text-ivory/50">{f.photosLinkHelp}</p>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className={labelClasses} htmlFor="message">{f.message}</label>
-                    <textarea id="message" name="message" rows={3} className={`${inputClasses} resize-none`} />
+                    {photography && (
+                      <p id="message_help" className="mt-2 text-xs leading-relaxed text-ivory/50">{f.photographyHelp}</p>
+                    )}
                   </div>
 
-                  <label className="flex items-start gap-3 text-sm leading-relaxed text-ivory/75 sm:col-span-2">
-                    <input type="checkbox" name="rights_confirmed" value="ja" required className="mt-1 accent-coral" />
-                    {f.rights}
-                  </label>
+                  {!photography && (
+                    <label className="flex items-start gap-3 text-sm leading-relaxed text-ivory/75 sm:col-span-2">
+                      <input type="checkbox" name="rights_confirmed" value="ja" required className="mt-1 accent-coral" />
+                      {f.rights}
+                    </label>
+                  )}
                   {askWithdrawal && (
                     <label className="flex items-start gap-3 text-sm leading-relaxed text-ivory/75 sm:col-span-2">
                       <input type="checkbox" name="withdrawal_consent" value="ja" required className="mt-1 accent-coral" />
@@ -227,7 +247,9 @@ export default function FinalCta({
                         {status === "submitting" ? "…" : finalCta.form.submit}
                       </button>
                     </Magnetic>
-                    <p className="mt-5 text-sm font-medium leading-relaxed text-ivory/85">{finalCta.form.trustNote}</p>
+                    {!photography && (
+                      <p className="mt-5 text-sm font-medium leading-relaxed text-ivory/85">{finalCta.form.trustNote}</p>
+                    )}
                     <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-ivory/55">
                       <svg viewBox="0 0 24 24" fill="none" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-coral-soft" aria-hidden>
                         <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />

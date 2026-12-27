@@ -34,7 +34,10 @@ export function homeJsonLd(locale: Locale) {
         name: "Eiendomly",
         url: home,
         email: CONTACT.email,
-        areaServed: { "@type": "Country", name: "Norge" },
+        areaServed: [
+          { "@type": "Country", name: "Norge" },
+          { "@type": "Place", name: "Costa del Sol, Spania" },
+        ],
         inLanguage,
         makesOffer: content.services.items.map((s) => ({
           "@type": "Offer",

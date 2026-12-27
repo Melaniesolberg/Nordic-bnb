@@ -6,6 +6,7 @@ import System from "@/components/sections/system";
 import Cases from "@/components/sections/cases";
 import Services from "@/components/sections/services";
 import Plans from "@/components/sections/plans";
+import PhotographyTeaser from "@/components/sections/photography-teaser";
 import Areas from "@/components/sections/areas";
 import About from "@/components/sections/about";
 import Compare from "@/components/sections/compare";
@@ -51,6 +52,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       />
       <Services locale={locale} services={content.services} imageSrc={media.kitchenRefresh} />
       <Plans locale={locale} plans={content.plans} />
+      <PhotographyTeaser locale={locale} content={content.photographyTeaser} imageSrc={media.audienceSeller} />
       <Areas
         areas={content.audiences}
         imageSrc={media.harbourTown}

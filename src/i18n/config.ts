@@ -33,6 +33,7 @@ export const pageSlugs = {
   photoBoost: { no: "bildeloft", en: "photo-boost", es: "mejora-de-fotos" },
   virtualStaging: { no: "digital-styling", en: "virtual-staging", es: "home-staging-virtual" },
   saleBoost: { no: "salgsloftet", en: "sale-boost", es: "impulso-de-venta" },
+  photography: { no: "boligfoto", en: "property-photography", es: "fotografia-inmobiliaria" },
   order: { no: "bestill", en: "order", es: "pedido" },
   thanks: { no: "takk", en: "thanks", es: "gracias" },
   privacy: { no: "personvern", en: "privacy", es: "privacidad" },
@@ -41,7 +42,9 @@ export const pageSlugs = {
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type PageKey = keyof typeof pageSlugs;
-export type ServiceKey = "photoBoost" | "virtualStaging" | "saleBoost";
+export type ServiceKey = "photoBoost" | "virtualStaging" | "saleBoost" | "photography";
+/** Services with a fixed price, shown as cards on the homepage. */
+export type PricedServiceKey = Exclude<ServiceKey, "photography">;
 
 export function pageHref(locale: Locale, key: PageKey): string {
   const slug = pageSlugs[key][locale];

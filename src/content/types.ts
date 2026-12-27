@@ -1,7 +1,8 @@
-import type { ServiceKey } from "@/i18n/config";
+import type { PricedServiceKey, ServiceKey } from "@/i18n/config";
 
 export interface NavContent {
-  links: { label: string; href: string }[];
+  /** wideOnly: left out of the desktop bar below 1536px (still in the mobile menu and footer). */
+  links: { label: string; href: string; wideOnly?: boolean }[];
   cta: string;
   toggleMenu: string;
   selectLanguage: string;
@@ -65,7 +66,7 @@ export interface HowItWorksContent {
 }
 
 export interface ServiceItem {
-  key: ServiceKey;
+  key: PricedServiceKey;
   title: string;
   price: string;
   priceNote: string;
@@ -162,6 +163,9 @@ export interface OrderFormContent {
     rights: string;
     marketing: string;
     withdrawal: string;
+    /** Label and help for the comment field when a photo shoot (quote) is chosen. */
+    photographyMessage: string;
+    photographyHelp: string;
   };
   /** Customer types that are private persons (consumers with a right of withdrawal). */
   privateCustomerTypes: string[];
@@ -216,12 +220,25 @@ export interface ServicePageContent {
   price?: string;
   priceNote?: string;
   tiers?: { name: string; price: string; detail: string }[];
+  /** Price on request: the price box leaves out the VAT and refund notes. */
+  quote?: boolean;
   /** Optional free-sample nudge under the order button. */
   sample?: { text: string; label: string };
   cta: string;
 }
 
 export type SeoKey = "home" | ServiceKey | "order";
+
+/** Homepage block for on-site photography and 360° tours. */
+export interface PhotographyTeaserContent {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  regions: { name: string; detail: string }[];
+  note: string;
+  cta: string;
+  link: string;
+}
 
 export interface SimplePageContent {
   eyebrow: string;
@@ -271,6 +288,7 @@ export interface SiteContent {
   cases: CasesContent;
   services: ServicesContent;
   plans: PlansContent;
+  photographyTeaser: PhotographyTeaserContent;
   audiences: AudiencesContent;
   about: AboutContent;
   honesty: HonestyContent;

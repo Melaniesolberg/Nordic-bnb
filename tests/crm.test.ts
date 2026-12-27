@@ -299,6 +299,13 @@ test("form submissions: sample vs order, consent, segment, spam", () => {
   assert.equal(es?.segment, "airbnb_manager");
   assert.equal(parseSubmission({ id: "n6", data: { service: "Plan Agente – 929\u00a0€ al mes", customer_type: "Agente inmobiliario" } })?.service, "broker_plan");
   assert.equal(parseSubmission({ id: "n7", data: { service: "No lo tengo claro" } })?.kind, "question");
+  // A photo shoot is a request for a quote in every language: an enquiry, no deal with a fixed price.
+  for (const label of ["Boligfoto og 360°-visning (få tilbud)", "Property photos and 360° tour (get a quote)", "Fotografía inmobiliaria y visita 360° (pedir presupuesto)"]) {
+    const shoot = parseSubmission({ id: `p-${label}`, data: { service: label, customer_type: "Megler" } });
+    assert.equal(shoot?.kind, "question");
+    assert.equal(shoot?.service, null);
+    assert.equal(shoot?.serviceLabel, label);
+  }
   assert.equal(parseSubmission({ id: "n4", data: { "bot-field": "spam" } }), null);
   assert.equal(parseSubmission({ data: {} }), null);
   assert.equal(channelFromUtm("facebook", "paid"), "meta_ads");

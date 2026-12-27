@@ -27,6 +27,11 @@ export const no: SiteContent = {
       description:
         "Se hva enkle tiltak kan gjøre før salg. Før/etter-illustrasjon og handleliste med priser, 1 990 kr per rom.",
     },
+    photography: {
+      title: "Boligfoto og 360°-visninger i Vestfold, Grenland og Costa del Sol | Eiendomly",
+      description:
+        "Boligfoto og interaktive 360°-visninger for meglere og private ved salg og utleie. Vestfold og Grenland fra Tønsberg til Langesund, og Costa del Sol fra Málaga til Marbella.",
+    },
     order: {
       title: "Bestill bildeløft eller digital styling | Eiendomly",
       description:
@@ -35,11 +40,12 @@ export const no: SiteContent = {
   },
   nav: {
     links: [
-      { label: "Slik fungerer det", href: "/#system" },
+      { label: "Slik fungerer det", href: "/#system", wideOnly: true },
       { label: "Tjenester", href: "/#services" },
+      { label: "Boligfoto", href: "/boligfoto" },
       { label: "Faste avtaler", href: "/#avtaler" },
       { label: "Hvem vi hjelper", href: "/#areas" },
-      { label: "Om meg", href: "/#about" },
+      { label: "Om meg", href: "/#about", wideOnly: true },
       { label: "FAQ", href: "/#faq" },
     ],
     cta: "Bestill bildeløft",
@@ -224,6 +230,18 @@ export const no: SiteContent = {
     ],
     note: "Salgsløftet bestilles separat.",
   },
+  photographyTeaser: {
+    eyebrow: "Fotografering på stedet",
+    heading: "Boligfoto og digitale 360°-visninger",
+    body: "Trenger du nye bilder? Jeg fotograferer boligen og lager en interaktiv 360°-visning, slik at interessentene får et tydelig inntrykk før de kommer på visning. For meglere og private eiere, ved salg og utleie.",
+    regions: [
+      { name: "Vestfold og Grenland", detail: "Fra Tønsberg til Langesund, inkludert Sandefjord, Larvik, Skien og Porsgrunn." },
+      { name: "Costa del Sol", detail: "Fra Málaga til Marbella." },
+    ],
+    note: "Pris etter avtale. Ta kontakt for et uforpliktende tilbud og ledige datoer.",
+    cta: "Be om tilbud",
+    link: "Les mer om boligfoto",
+  },
   audiences: {
     eyebrow: "Hvem vi hjelper",
     heading: "For boliger, hytter og hoteller",
@@ -328,6 +346,10 @@ export const no: SiteContent = {
         q: "Når betaler jeg?",
         a: "Du får faktura på e-post etter levering. Faste avtaler faktureres i starten av måneden.",
       },
+      {
+        q: "Kan dere komme og ta bildene?",
+        a: "Ja, i to områder: Vestfold og Grenland (fra Tønsberg til Langesund) og Costa del Sol (fra Málaga til Marbella). Der tilbys boligfoto og interaktive 360°-visninger etter avtale. Prisen avhenger av boligens størrelse, beliggenhet og ønskede tjenester. [Be om et uforpliktende tilbud](/bestill?service=photography)",
+      },
     ],
   },
   finalCta: {
@@ -349,6 +371,8 @@ export const no: SiteContent = {
           "Jeg får 10 % rabatt og samtykker til at Eiendomly bruker før/etter-bildene i egen markedsføring, uten adresse eller personlige detaljer.",
         withdrawal:
           "Jeg ber om at arbeidet starter med en gang, og forstår at angreretten på 14 dager faller bort når bildene er levert. Angrer jeg før levering, betaler jeg for arbeidet som er gjort.",
+        photographyMessage: "Om boligen: adresse eller område, størrelse og ønsket dato",
+        photographyHelp: "Skriv kort hva du trenger: boligfoto, 360°-visning eller begge. Du får et uforpliktende tilbud.",
       },
       privateCustomerTypes: ["Privat utleier", "Airbnb-vert", "Boligselger", "Hytteeier"],
       selectPlaceholder: "Velg …",
@@ -358,6 +382,7 @@ export const no: SiteContent = {
         { key: "photoBoost", label: "Bildeløft" },
         { key: "virtualStaging", label: "Digital styling" },
         { key: "saleBoost", label: "Salgsløftet" },
+        { key: "photography", label: "Boligfoto og 360°-visning (få tilbud)" },
         { key: "brokerPlan", label: "Megleravtale – 9 900 kr per måned" },
         { key: "managerPlan", label: "Forvalteravtale – 4 900 kr per måned" },
         { key: "unsure", label: "Jeg er usikker" },
@@ -584,6 +609,61 @@ export const no: SiteContent = {
       priceNote: "Per rom. Maks 9 900 kr for hele boligen.",
       cta: "Bestill Salgsløftet",
     },
+    photography: {
+      eyebrow: "Boligfoto og 360°-visninger",
+      heading: "Boligfoto og digitale 360°-visninger",
+      intro:
+        "Gi interessentene et tydelig inntrykk av boligen før de kommer på visning. Jeg tilbyr boligfoto og interaktive 360°-visninger for eiendomsmeglere og private eiere, ved salg og utleie.",
+      sections: [
+        {
+          heading: "Hva du får",
+          blocks: [
+            {
+              type: "list",
+              items: [
+                "Boligfoto tatt på stedet, av rommene og uteområdet.",
+                "En interaktiv 360°-visning, der interessentene kan se seg rundt i boligen på egen skjerm.",
+                "Bilder og visning du kan bruke i salgsannonsen, utleieannonsen og på egen nettside.",
+              ],
+            },
+            { type: "cta" },
+          ],
+        },
+        {
+          heading: "Områder",
+          blocks: [
+            {
+              type: "list",
+              items: [
+                "Vestfold og Grenland – fra Tønsberg til Langesund, inkludert Sandefjord, Larvik, Skien og Porsgrunn.",
+                "Costa del Sol – fra Málaga til Marbella.",
+              ],
+            },
+            { type: "p", text: "Fotografering tilbys etter avtale i begge regioner. Ta kontakt for et tilbud og ledige datoer." },
+          ],
+        },
+        {
+          heading: "Pris og bestilling",
+          blocks: [
+            {
+              type: "p",
+              text: "Prisen avhenger av boligens størrelse, beliggenhet og hvilke tjenester du ønsker. Ta kontakt for et uforpliktende tilbud.",
+            },
+            { type: "p", text: "For eiendomsmeglere og utleiere med flere boliger tilbyr jeg egne samarbeidsavtaler." },
+            { type: "cta" },
+          ],
+        },
+      ],
+      links: [
+        { text: "Har du allerede bilder?", label: "Se Bildeløft", href: "/bildeloft" },
+        { text: "Tomme rom?", label: "Se digital styling", href: "/digital-styling" },
+      ],
+      priceHeading: "Pris",
+      price: "Etter avtale",
+      priceNote: "Avhenger av boligens størrelse, beliggenhet og ønskede tjenester. Samarbeidsavtaler for meglere og utleiere med flere boliger.",
+      quote: true,
+      cta: "Be om tilbud",
+    },
   },
   orderPage: {
     eyebrow: "Bestilling",
@@ -673,6 +753,10 @@ export const no: SiteContent = {
         {
           heading: "Hvis du ikke er fornøyd",
           body: "Er du ikke fornøyd med leveransen, får du én ny runde gratis der vi justerer bildene etter ønskene dine. Er du fortsatt ikke fornøyd etter den nye runden, får du 50 % av beløpet tilbake. Resten dekker arbeidet som er utført. Si fra innen 7 dager etter levering.",
+        },
+        {
+          heading: "Boligfoto og 360°-visninger",
+          body: "Pris, tidspunkt, leveranse og eventuell avbestilling avtales i tilbudet du får før oppdraget. Det som står i tilbudet, gjelder sammen med disse vilkårene.",
         },
         { heading: "Lovvalg", body: "Norsk lov gjelder for disse vilkårene." },
       ],

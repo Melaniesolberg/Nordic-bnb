@@ -27,6 +27,11 @@ export const en: SiteContent = {
       description:
         "See what simple improvements could do before a sale. Before/after illustration and a shopping list with prices, €189 per room.",
     },
+    photography: {
+      title: "Property photography and 360° tours – Costa del Sol and southern Norway | Eiendomly",
+      description:
+        "Property photos and interactive 360° virtual tours for estate agents and owners, for sales and rentals. Costa del Sol from Málaga to Marbella, and Vestfold and Grenland in Norway.",
+    },
     order: {
       title: "Order Photo Boost or Virtual Staging | Eiendomly",
       description:
@@ -35,11 +40,12 @@ export const en: SiteContent = {
   },
   nav: {
     links: [
-      { label: "How it works", href: "/en#system" },
+      { label: "How it works", href: "/en#system", wideOnly: true },
       { label: "Services", href: "/en#services" },
+      { label: "Photography", href: "/en/property-photography" },
       { label: "Plans", href: "/en#avtaler" },
       { label: "Who we help", href: "/en#areas" },
-      { label: "About", href: "/en#about" },
+      { label: "About", href: "/en#about", wideOnly: true },
       { label: "FAQ", href: "/en#faq" },
     ],
     cta: "Order a photo boost",
@@ -220,6 +226,18 @@ export const en: SiteContent = {
     terms: ["3-month minimum term, then 1 month's notice", "Invoiced at the start of the month", "Unused jobs expire at the end of the month"],
     note: "Sale Boost is ordered separately.",
   },
+  photographyTeaser: {
+    eyebrow: "On-site photography",
+    heading: "Property photos and 360° virtual tours",
+    body: "Need new photos? I photograph the property and create an interactive 360° tour, so interested buyers and tenants get a clear picture before the viewing. For estate agents and private owners, for sales and rentals.",
+    regions: [
+      { name: "Costa del Sol", detail: "From Málaga to Marbella." },
+      { name: "Vestfold and Grenland, Norway", detail: "From Tønsberg to Langesund, including Sandefjord, Larvik, Skien and Porsgrunn." },
+    ],
+    note: "Price on request. Get in touch for a quote with no obligation and available dates.",
+    cta: "Ask for a quote",
+    link: "More about property photography",
+  },
   audiences: {
     eyebrow: "Who we help",
     heading: "For homes, cabins and hotels",
@@ -318,6 +336,10 @@ export const en: SiteContent = {
         q: "When do I pay?",
         a: "You receive an invoice by email after delivery. Monthly plans are invoiced at the start of the month.",
       },
+      {
+        q: "Can you come and take the photos?",
+        a: "Yes, in two areas: the Costa del Sol (from Málaga to Marbella) and Vestfold and Grenland in Norway (from Tønsberg to Langesund). Property photos and interactive 360° tours are offered there by appointment. The price depends on the size and location of the property and the services you want. [Ask for a quote with no obligation](/en/order?service=photography)",
+      },
     ],
   },
   finalCta: {
@@ -339,6 +361,8 @@ export const en: SiteContent = {
           "I get a 10% discount and agree that Eiendomly may use the before/after photos in its own marketing, without the address or personal details.",
         withdrawal:
           "I ask for the work to start right away, and understand that the 14-day right of withdrawal ends once the photos are delivered. If I withdraw before delivery, I pay for the work already done.",
+        photographyMessage: "About the property: address or area, size and preferred date",
+        photographyHelp: "Tell us briefly what you need: photos, a 360° tour or both. You'll get a quote with no obligation.",
       },
       privateCustomerTypes: ["Private landlord", "Airbnb host", "Home seller", "Cabin owner"],
       selectPlaceholder: "Choose …",
@@ -348,6 +372,7 @@ export const en: SiteContent = {
         { key: "photoBoost", label: "Photo Boost" },
         { key: "virtualStaging", label: "Virtual Staging" },
         { key: "saleBoost", label: "Sale Boost" },
+        { key: "photography", label: "Property photos and 360° tour (get a quote)" },
         { key: "brokerPlan", label: "Agent Plan – €929 per month" },
         { key: "managerPlan", label: "Manager Plan – €459 per month" },
         { key: "unsure", label: "I'm not sure" },
@@ -573,6 +598,61 @@ export const en: SiteContent = {
       priceNote: "Per room. Max €929 for the whole home.",
       cta: "Order Sale Boost",
     },
+    photography: {
+      eyebrow: "Property photos and 360° tours",
+      heading: "Property photography and 360° virtual tours",
+      intro:
+        "Give interested buyers and tenants a clear picture of the property before they come to a viewing. I offer property photos and interactive 360° tours for estate agents and private owners, for sales and rentals.",
+      sections: [
+        {
+          heading: "What you get",
+          blocks: [
+            {
+              type: "list",
+              items: [
+                "Property photos taken on site, of the rooms and the outdoor space.",
+                "An interactive 360° tour that lets people look around the property on their own screen.",
+                "Photos and a tour you can use in your sales or rental listing and on your own website.",
+              ],
+            },
+            { type: "cta" },
+          ],
+        },
+        {
+          heading: "Areas",
+          blocks: [
+            {
+              type: "list",
+              items: [
+                "Costa del Sol – from Málaga to Marbella.",
+                "Vestfold and Grenland, Norway – from Tønsberg to Langesund, including Sandefjord, Larvik, Skien and Porsgrunn.",
+              ],
+            },
+            { type: "p", text: "Photography is offered by appointment in both regions. Get in touch for a quote and available dates." },
+          ],
+        },
+        {
+          heading: "Price and booking",
+          blocks: [
+            {
+              type: "p",
+              text: "The price depends on the size and location of the property and the services you want. Get in touch for a quote with no obligation.",
+            },
+            { type: "p", text: "For estate agents and landlords with several properties, I offer partnership agreements." },
+            { type: "cta" },
+          ],
+        },
+      ],
+      links: [
+        { text: "Already have photos?", label: "See Photo Boost", href: "/en/photo-boost" },
+        { text: "Empty rooms?", label: "See Virtual Staging", href: "/en/virtual-staging" },
+      ],
+      priceHeading: "Price",
+      price: "On request",
+      priceNote: "Depends on the size and location of the property and the services you want. Partnership agreements for agents and landlords with several properties.",
+      quote: true,
+      cta: "Ask for a quote",
+    },
   },
   orderPage: {
     eyebrow: "Order",
@@ -657,6 +737,10 @@ export const en: SiteContent = {
         },
         { heading: "Payment", body: "You receive an invoice by email after delivery, due within 14 days." },
         { heading: "If you're not happy", body: "If you're not happy with the delivery, you get one free revision where we adjust the photos to your wishes. If you're still not happy after the revision, you get 50% of the price back. The rest covers the work already done. Let us know within 7 days of delivery." },
+        {
+          heading: "Property photos and 360° tours",
+          body: "Price, timing, delivery and any cancellation are agreed in the quote you receive before the job. The quote applies together with these terms.",
+        },
         { heading: "Governing law", body: "Norwegian law applies to these terms." },
       ],
     },

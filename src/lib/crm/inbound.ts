@@ -41,9 +41,10 @@ export function verifyNetlifySignature(secret: string, rawBody: string, signatur
 
 // --- Parsing -----------------------------------------------------------------
 
-type FormServiceKey = "freeSample" | "photoBoost" | "virtualStaging" | "saleBoost" | "brokerPlan" | "managerPlan" | "unsure";
+type FormServiceKey = "freeSample" | "photoBoost" | "virtualStaging" | "saleBoost" | "photography" | "brokerPlan" | "managerPlan" | "unsure";
 
-const SERVICE_FROM_KEY: Record<Exclude<FormServiceKey, "freeSample" | "unsure">, Service> = {
+/** A photo shoot is priced per job, so it arrives as an enquiry for a quote, not an order. */
+const SERVICE_FROM_KEY: Record<Exclude<FormServiceKey, "freeSample" | "unsure" | "photography">, Service> = {
   photoBoost: "photo_boost",
   virtualStaging: "virtual_staging",
   saleBoost: "sale_boost",
@@ -131,7 +132,7 @@ export function parseSubmission(payload: unknown): InboundSubmission | null {
   const utmMedium = str(data.utm_medium, 100);
   return {
     externalId: id,
-    kind: key === "freeSample" ? "sample" : key && key !== "unsure" ? "order" : "question",
+    kind: key === "freeSample" ? "sample" : key && key !== "unsure" && key !== "photography" ? "order" : "question",
     name: str(data.name ?? p.name, 200),
     email: normalizeEmail(str(data.email ?? p.email, 320)),
     customerType,
