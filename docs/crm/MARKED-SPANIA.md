@@ -8,8 +8,9 @@ inn. Kilder nederst.
 
 1. **Markedet er stort og internasjonalt.** Omtrent hver tredje bolig i
    Málaga-provinsen kjøpes av utlendinger (Registradores 2025: ca. 32–35 %).
-   Mange kjøper uten å se boligen først, så bilder, 360°-visninger og video
-   betyr mye.
+   De leter på nettet hjemmefra (Idealista, Kyero, Rightmove Overseas, FINN
+   for nordmenn) før de reiser på visning, så bildene avgjør hvilke boliger de
+   reiser for å se. Jeg fant ingen tall på hvor mange som kjøper helt usett.
 2. **Meglerne tjener godt per salg.** Vanlig provisjon i Málaga er rundt 5 %
    pluss IVA (noen tar 3 %, noen opptil 6 %). På en leilighet til 300 000 € er
    det ca. 15 000 €. Et fotooppdrag til 150–250 € er da 1–2 % av provisjonen.
@@ -27,6 +28,20 @@ inn. Kilder nederst.
    minst 7 nordisk-rettede meglere bare i Fuengirola og Benalmádena (blant
    annet Fastighetsbyrån, SkandiaMäklarna, Vikinga, Best Home Spain, Strand,
    Engel & Völkers). Deres kjøpere er vant til FINN- og Hemnet-bilder.
+
+## Hvor utenlandske kjøpere finner boligen
+
+- **Idealista** er der de fleste begynner, også utlendinger (størst i Spania,
+  finnes på engelsk og andre språk). Fotocasa er nummer to.
+- **Kyero** er laget for engelsktalende kjøpere og har bare meglerannonser.
+- **Rightmove Overseas** er stedet britene leter.
+- **FINN.no (bolig i utlandet)** for nordmenn. Nordisk-rettede meglere på Costa
+  del Sol legger boligene sine der. Jeg fant ingen offisielle tall på hvor
+  mange.
+- **Norsk- og svensktalende meglere** og deres nettsider. Nordmenn samles i
+  Fuengirola, Mijas/Calahonda, Benalmádena og Nueva Andalucía (Marbella).
+- Ingen kilde viste at sosiale medier er hovedkanalen for kjøp. Portalene er
+  der kjøpet starter.
 
 ## Hva meglerne betaler i dag (Costa del Sol)
 
@@ -49,8 +64,7 @@ idealista/tools for profesjonelle. Prisen er ikke offentlig.
 - **Fart og volum.** Kontorene har mange boliger samtidig og vil ha bilder
   levert raskt, gjerne neste dag.
 - **Kjøpere i utlandet.** Med en tredjedel utenlandske kjøpere er 360°-visning,
-  video og plantegning ofte det som gjør at noen reiser på visning, eller
-  legger inn bud uten å ha vært der. Under pandemien sendte de fleste meglere
+  video og plantegning ofte det som gjør at noen reiser på visning. Under pandemien sendte de fleste meglere
   bilder og video i stedet for fysiske visninger (Fotocasa).
 - **Faste priser og enkel bestilling.** Konkurrentene viser faste pakker med
   pris per størrelse. "Pris etter avtale" er vanlig for villaer, men for
@@ -119,5 +133,6 @@ passer bedre nå.
 - 360°: [Real Estate Photography Costa del Sol](https://realestatephotographycostadelsol.com/matterport-virtual-reality-for-real-estate), [Improntia](https://improntia.com/real-estate-360-virtual-tours-for-properties-marbella.php), [Igor Isaev](https://www.igorisaevfoto.com/360o-virtual), [PhotoHouses](https://photohouses.es/precios-fotografia-360-costa-del-sol/)
 - Digital styling: [Inmofoto Madrid](https://inmofotomadrid.es/blog/home-staging-virtual/), [Costa Cambrils](https://costacambrils.com/staging-virtual-inmobiliario/), [HomestagingPro](https://homestagingpro.studio/), [Inmofoto Madrid AI](https://inmofotomadrid.es/home-staging-virtual-con-ia/)
 - Idealistas verktøy: [idealista/tools hjelpesenter](https://www.idealista.com/tools/centrodeayuda/en/articulos/multimedia/)
+- Hvor kjøperne leter: [Expat Focus](https://www.expatfocus.com/spain/guide/spain-finding-property-to-buy), [BrikData](https://brikdata.com/en/where-to-advertise-property-spain), [Agrucasa](https://www.agrucasa.com/noticia/where-to-sell-your-home-in-2026-a-guide-to-national-and-international-property-portals/17628/en/), [idealista/news](https://www.idealista.com/en/news/property-for-sale-in-spain/2025/09/16/859067-the-areas-where-foreigners-want-to-buy-a-house-in-spain), [Eiendom i Spania](https://eiendomispania.no/omrader/costa-del-sol/), [SpaniaPosten](https://spania.no/spania/trygg-pengeflyt-spania-bolig/)
 - Fotocasa om bilder og video i stedet for visninger: [Fotocasa](https://blogprofesional.fotocasa.es/?p=10846)
 - IVA: [Agencia Tributaria](https://sede.agenciatributaria.gob.es/Sede/iva/iva-operaciones-comercio-exterior/prestaciones-servicios.html)
