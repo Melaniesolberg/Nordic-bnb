@@ -280,3 +280,106 @@ de første er fornøyde og anbefaler deg.
 - Meglerkontorer i Grenland og Vestfold: [1881 Vestfold](https://www.1881.no/eiendomsmegler/eiendomsmegler-vestfold/), [Finanstilsynet: EiendomsMegler 1 Telemark](https://finanstilsynet.no/en/finanstilsynets-registry/details/?id=114652)
 - Nordiske meglere i Mijas og Marbella: [HusmanHagberg](https://spanien.husmanhagberg.se/en/maklare/marbella/), [StartGroup](https://spain-real.estate/agencies/start-group-real-estate-agency/), [CDS Property](https://www.cdsproperty.es/contact), [Plexo Properties](https://plexoproperties.com/), [Unique'x Properties](https://www.uniquexproperties.com/)
 - Markedet på Costa del Sol: se MARKED-SPANIA.md
+
+---
+
+## Del 5 – Markedet i 2027, kanaler og tidspunkt (lagt til 30.12.2026)
+
+### Markedet nå og i 2027
+
+**Norge**
+- Norges Bank venter at boligprisene stiger mer i 2027 enn i 2026 (rundt 4–6 %
+  ifølge prognosene i 2026). Renten er fortsatt høy, og banken har varslet at
+  den kan bli satt opp.
+- Salget av nye boliger er det laveste på ti år.
+- **Det betyr:** når det går tregere, ligger boligene lenger ute, og megleren
+  må jobbe mer for hver bolig. Bedre bilder og 360°-visning er et argument for
+  flere visninger og raskere salg. Selv om meglerne har færre oppdrag, betaler
+  selgeren fotografen.
+- **Sesong:** våren er travlest, juli er rolig, og august er sterk igjen.
+  Start i januar, før meglerne er opptatt med våren.
+
+**Spania (Málaga og Costa del Sol)**
+- Prisene steg 11,7 % på ett år (3. kvartal 2026). For 2027 venter de fleste
+  at prisene stiger 1–5 %, med færre salg (ett anslag: 8 % færre).
+- **Det betyr:** når det blir færre kjøpere per bolig, konkurrerer meglerne
+  hardere om dem, og boliger blir liggende lenger. **Boliger som har ligget
+  ute en stund** er et godt sted å begynne: "Denne har ligget ute i 3 måneder.
+  Nye bilder kan gi den en ny start."
+- **Risiko for nordmenn:** Regjeringen i Spania har foreslått inntil 100 %
+  skatt når folk utenfor EU som ikke bor i Spania kjøper bolig. Norge er
+  utenfor EU. Forslaget står fast i nasjonalforsamlingen og er ikke vedtatt
+  (høsten 2026). Svensker, dansker og finner rammes ikke, fordi de er i EU.
+  Velg derfor meglere som selger både til nordmenn og svensker, ikke bare til
+  nordmenn.
+
+### Hvilken kanal er lov, og hvilken virker
+
+| Kanal | Norge | Spania | Virker den? |
+|---|---|---|---|
+| E-post til generell adresse (post@…) | Lov | Ikke lov uten samtykke | Lavest svar: 0,1–1 % i bransjetall |
+| E-post til navngitt megler (ola@…) | **Ikke lov** uten samtykke | Ikke lov | – |
+| SMS til meglerens mobil | **Ikke lov** uten samtykke | Ikke lov | Brukes først når de er kunder |
+| Telefon til kontoret | Lov | Usikkert, ikke brukt i planen | Gir en samtale, ikke bare et klikk |
+| Brev til kontoret | Lov | Lov | Ca. 1–4 % svar i bransjetall, høyere enn e-post |
+| Besøk på kontoret | Lov | Lov | Høyest, men tar mest tid |
+| Lapper hengt opp / oppslag | – | – | Meglerne ser ikke etter tjenester på oppslagstavler. Passer ikke denne målgruppen. |
+
+**SMS og privat telefon:** Du har rett i at SMS blir lest. Men det er nettopp
+fordi mobilen er privat at loven krever samtykke først, både i Norge og i
+Spania. SMS er derfor kanalen **etter** første oppdrag: "Send meg en SMS når
+du har en ny bolig, så booker jeg fotografering." Det er slik du gjør det
+lettvint for faste kunder.
+
+**Brev hjem til folk:** Nei. Målgruppen er meglere på jobb. Brevet skal til
+kontoret og stiles til kontorsjefen. Å finne og bruke hjemmeadressen til en
+megler er både uvanlig og ubehagelig for mottakeren.
+
+**Posten i Norge** leverer brev annenhver hverdag, og regjeringen har foreslått
+én dag i uken. I Norge er det derfor bedre å **levere brevet selv** når du
+likevel er i byen. Det er raskere, og du kan si hei.
+
+### Når folk leser
+
+- **E-post (Norge):** Bransjetallene for salgs-e-post til bedrifter viser best
+  svar **tirsdag til torsdag kl. 8–11**. Forskjellene er små, og tallene kommer
+  fra selskaper som selger e-postverktøy.
+  - Min vurdering for meglere: unngå mandag morgen (kontormøter), ettermiddag
+    og kveld (visninger), og helg (søndagsvisninger).
+- **Ikke forstyrr:** Det fant jeg ingen gode tall på. Det spiller liten rolle
+  her, fordi e-posten går til en felles adresse som leses i arbeidstiden. Den
+  ringer ikke på noens private telefon.
+- **Kontorbesøk i Spania:** Spanske kontorer har typisk åpent kl. 9.30–14 og
+  16.30–20 på hverdager, og lørdag formiddag. Kom **kl. 10–13**, ikke rett
+  etter siesta, når de har visninger.
+- **Kontorbesøk i Norge:** Kom tirsdag til torsdag **kl. 10–12**.
+
+### QR-kode
+
+- Det finnes ingen pålitelige tall for hvor mange som skanner QR-koder på
+  salgsbrev. Bruk QR-koden likevel. Den koster ingenting, og du ser i CRM-et
+  hvem som kom fra brevet.
+- Skriv i tillegg en **kort adresse** som går an å taste inn: eiendomly.no/es.
+- Det som virker best i brevet, er før/etter-bildet av **deres egen** bolig,
+  ikke QR-koden.
+
+### Endringer i rutinen
+
+1. **Norge:** Godkjenn e-postene når det passer deg, men trykk "Send" tirsdag
+   til torsdag morgen. CRM-et sender da ved neste kjøring, hver halvtime.
+2. **Norge:** Ring kontoret på dagtid, ikke meglerens mobil.
+3. **Spania:** Velg meglere som selger til både nordmenn og svensker, og
+   begynn med boliger som har ligget ute en stund.
+4. **Begge steder:** Brevet går til kontoret og kontorsjefen. Ingen SMS eller
+   personlig e-post før de har sagt ja.
+
+### Kilder til del 5
+
+- Norges Bank: [Pengepolitisk rapport 3/2026](https://www.norges-bank.no/en/news-events/publications/Monetary-Policy-Report/2026/mpr-32026/web-report-mpr-32026/), [MyNorway om lavere prognoser](https://www.mojanorwegia.pl/en/the-housing-market-receives-a-cool-signal-norges-bank-significantly-lowers-forecasts-27925.html), [International Investment om nyboligsalg](https://internationalinvestment.biz/en/real-estate/8357-new-housing-developments-in-norway-lowest-sales-level-in-10-years.html)
+- Sesong: [DNB om august](https://www.dnb.no/dnbnyheter/no/bolig/roligere-budrunder), [DNB om april](https://www.dnb.no/dnbnyheter/no/bolig/den-sterkeste-april-i-boligmarkedet-noensinne)
+- Málaga 2027: [Andalucía Información / Tecnitasa](https://www.andaluciainformacion.es/malaga/malaga-economia/sigue-alza-precio-vivienda-malaga-subira-3-2027-mas-5-obra-nueva-lujo/202612201209223571081.html), [EVS Property / Forcadell](https://evsproperty.com/prevision-precio-vivienda-2027-ventas-malaga-costa-del-sol/), [Bravo Estate](https://bravosestate.com/blog/costa-blanca-costa-del-sol-house-prices-2027-forecast)
+- 100 %-skatten: [MarketScreener](https://es.marketscreener.com/noticias/el-impuesto-del-100-a-la-compra-de-vivienda-por-extracomunitarios-se-estanca-en-el-congreso-ce7e51dbd088f12d), [Vicox Legal](https://vicox.legal/spain-non-eu-buyer-property-tax-2026/)
+- Lov om e-post og SMS i Norge: [Ohai om § 15](https://ohai.no/epost/samtykke/), [Mynk om B2B](https://mynk.no/gdpr), [Kontaktdatabase](https://kontaktdatabase.com/blog/regler-for-epost-og-telefonsalg-til-bedrifter.html)
+- Tidspunkt for e-post: [Growigami, 9 studier](https://growigami.com/blog/best-time-to-send-email), [Salesforge](https://www.salesforge.ai/blog/best-time-send-cold-emails), [WarmySender](https://warmysender.com/blog/posts/cold-email-timing-study-best-days-hours-b2b-outreach)
+- Brev og QR: [Mailpro](https://www.mailpro.org/post/direct-mail-response-rates/), [Yotru om QR](https://yotru.com/blog/qr-code-scan-rates-direct-mail), [Resimpli](https://resimpli.com/blog/direct-mail-statistics/)
+- Posten: [Posten Brings høringssvar om ny postlov](https://www.at.no/files/2026/01/26/Posten%20Brings%20h%C3%B8ringssvar%20om%20ny%20postlov.pdf)
